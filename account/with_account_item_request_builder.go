@@ -17,7 +17,7 @@ type WithAccountItemRequestBuilder struct {
 
 // WithAccountItemRequestBuilderDeleteQueryParameters permanently removes the account. This cannot be undone. When 'firePendingLifecycleEvents=true' is passed as query parameter, the account's pending access profile lifecycle events are fired (delivering their mail) before deletion instead of being cancelled.
 type WithAccountItemRequestBuilderDeleteQueryParameters struct {
-	// When true, the account's pending access profile lifecycle events are fired before deletion instead of being cancelled.
+	// When true, the account's pending access profile lifecycle events are fired before deletion instead of being cancelled. Events of actions on the KeyHub account itself are cancelled either way.
 	FirePendingLifecycleEvents *bool "uriparametername:\"firePendingLifecycleEvents\""
 }
 
@@ -121,6 +121,12 @@ func (m *WithAccountItemRequestBuilder) Identity() *ItemIdentityRequestBuilder {
 	return NewItemIdentityRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
+// Identitysourcehistory the identitysourcehistory property
+// returns a *ItemIdentitysourcehistoryRequestBuilder when successful
+func (m *WithAccountItemRequestBuilder) Identitysourcehistory() *ItemIdentitysourcehistoryRequestBuilder {
+	return NewItemIdentitysourcehistoryRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // Lifecycleevent the lifecycleevent property
 // returns a *ItemLifecycleeventRequestBuilder when successful
 func (m *WithAccountItemRequestBuilder) Lifecycleevent() *ItemLifecycleeventRequestBuilder {
@@ -156,7 +162,7 @@ func (m *WithAccountItemRequestBuilder) ToDeleteRequestInformation(ctx context.C
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
 	return requestInfo, nil
 }
 
@@ -171,7 +177,7 @@ func (m *WithAccountItemRequestBuilder) ToGetRequestInformation(ctx context.Cont
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
 	return requestInfo, nil
 }
 

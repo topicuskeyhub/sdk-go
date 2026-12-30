@@ -9,6 +9,8 @@ import (
 
 type AuthAccountEmployment struct {
 	NonLinkable
+	// The attributes property
+	attributes []AuthAccountEmploymentAttributeValueable
 	// The code property
 	code *string
 	// The endDate property
@@ -33,6 +35,12 @@ func CreateAuthAccountEmploymentFromDiscriminatorValue(parseNode i878a80d2330e89
 	return NewAuthAccountEmployment(), nil
 }
 
+// GetAttributes gets the attributes property value. The attributes property
+// returns a []AuthAccountEmploymentAttributeValueable when successful
+func (m *AuthAccountEmployment) GetAttributes() []AuthAccountEmploymentAttributeValueable {
+	return m.attributes
+}
+
 // GetCode gets the code property value. The code property
 // returns a *string when successful
 func (m *AuthAccountEmployment) GetCode() *string {
@@ -49,6 +57,22 @@ func (m *AuthAccountEmployment) GetEndDate() *i878a80d2330e89d26896388a3f487eef2
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *AuthAccountEmployment) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := m.NonLinkable.GetFieldDeserializers()
+	res["attributes"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfObjectValues(CreateAuthAccountEmploymentAttributeValueFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]AuthAccountEmploymentAttributeValueable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(AuthAccountEmploymentAttributeValueable)
+				}
+			}
+			m.SetAttributes(res)
+		}
+		return nil
+	}
 	res["code"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -94,6 +118,18 @@ func (m *AuthAccountEmployment) Serialize(writer i878a80d2330e89d26896388a3f487e
 	if err != nil {
 		return err
 	}
+	if m.GetAttributes() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetAttributes()))
+		for i, v := range m.GetAttributes() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
+		}
+		err = writer.WriteCollectionOfObjectValues("attributes", cast)
+		if err != nil {
+			return err
+		}
+	}
 	{
 		err = writer.WriteStringValue("code", m.GetCode())
 		if err != nil {
@@ -115,6 +151,11 @@ func (m *AuthAccountEmployment) Serialize(writer i878a80d2330e89d26896388a3f487e
 	return nil
 }
 
+// SetAttributes sets the attributes property value. The attributes property
+func (m *AuthAccountEmployment) SetAttributes(value []AuthAccountEmploymentAttributeValueable) {
+	m.attributes = value
+}
+
 // SetCode sets the code property value. The code property
 func (m *AuthAccountEmployment) SetCode(value *string) {
 	m.code = value
@@ -133,9 +174,11 @@ func (m *AuthAccountEmployment) SetStartDate(value *i878a80d2330e89d26896388a3f4
 type AuthAccountEmploymentable interface {
 	NonLinkableable
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetAttributes() []AuthAccountEmploymentAttributeValueable
 	GetCode() *string
 	GetEndDate() *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly
 	GetStartDate() *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly
+	SetAttributes(value []AuthAccountEmploymentAttributeValueable)
 	SetCode(value *string)
 	SetEndDate(value *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly)
 	SetStartDate(value *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly)

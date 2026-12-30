@@ -109,7 +109,7 @@ func (m *ItsmworkflowtypeItemRequestBuilder) ToDeleteRequestInformation(ctx cont
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
 	return requestInfo, nil
 }
 
@@ -124,7 +124,7 @@ func (m *ItsmworkflowtypeItemRequestBuilder) ToGetRequestInformation(ctx context
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
 	return requestInfo, nil
 }
 

@@ -9,6 +9,8 @@ import (
 
 type AuthAccountIdentitySources struct {
 	NonLinkable
+	// The historyAvailable property
+	historyAvailable *bool
 	// The items property
 	items []AuthAccountIdentitySourceable
 }
@@ -33,6 +35,16 @@ func CreateAuthAccountIdentitySourcesFromDiscriminatorValue(parseNode i878a80d23
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *AuthAccountIdentitySources) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := m.NonLinkable.GetFieldDeserializers()
+	res["historyAvailable"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetHistoryAvailable(val)
+		}
+		return nil
+	}
 	res["items"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetCollectionOfObjectValues(CreateAuthAccountIdentitySourceFromDiscriminatorValue)
 		if err != nil {
@@ -52,6 +64,12 @@ func (m *AuthAccountIdentitySources) GetFieldDeserializers() map[string]func(i87
 	return res
 }
 
+// GetHistoryAvailable gets the historyAvailable property value. The historyAvailable property
+// returns a *bool when successful
+func (m *AuthAccountIdentitySources) GetHistoryAvailable() *bool {
+	return m.historyAvailable
+}
+
 // GetItems gets the items property value. The items property
 // returns a []AuthAccountIdentitySourceable when successful
 func (m *AuthAccountIdentitySources) GetItems() []AuthAccountIdentitySourceable {
@@ -63,6 +81,12 @@ func (m *AuthAccountIdentitySources) Serialize(writer i878a80d2330e89d26896388a3
 	err := m.NonLinkable.Serialize(writer)
 	if err != nil {
 		return err
+	}
+	{
+		err = writer.WriteBoolValue("historyAvailable", m.GetHistoryAvailable())
+		if err != nil {
+			return err
+		}
 	}
 	if m.GetItems() != nil {
 		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetItems()))
@@ -79,6 +103,11 @@ func (m *AuthAccountIdentitySources) Serialize(writer i878a80d2330e89d26896388a3
 	return nil
 }
 
+// SetHistoryAvailable sets the historyAvailable property value. The historyAvailable property
+func (m *AuthAccountIdentitySources) SetHistoryAvailable(value *bool) {
+	m.historyAvailable = value
+}
+
 // SetItems sets the items property value. The items property
 func (m *AuthAccountIdentitySources) SetItems(value []AuthAccountIdentitySourceable) {
 	m.items = value
@@ -87,6 +116,8 @@ func (m *AuthAccountIdentitySources) SetItems(value []AuthAccountIdentitySourcea
 type AuthAccountIdentitySourcesable interface {
 	NonLinkableable
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetHistoryAvailable() *bool
 	GetItems() []AuthAccountIdentitySourceable
+	SetHistoryAvailable(value *bool)
 	SetItems(value []AuthAccountIdentitySourceable)
 }

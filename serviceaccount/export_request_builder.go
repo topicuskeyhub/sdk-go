@@ -15,7 +15,7 @@ type ExportRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// ExportRequestBuilderPostQueryParameters prepares an export of service accounts using the filtering specified in the query parameters. The URI of the export can be found in the returned Location header. This URI is valid for 2 minutes after being generated.
+// ExportRequestBuilderPostQueryParameters prepares an export of service accounts using the filtering specified in the query parameters. The URI of the export can be found in the returned Location header. This URI is valid for 2 minutes after being generated and can be used for a single download.
 type ExportRequestBuilderPostQueryParameters struct {
 	// Only return active or inactive service accounts.
 	// Deprecated: This property is deprecated, use ActiveAsBooleanEnum instead
@@ -102,7 +102,7 @@ func NewExportRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371c
 	return NewExportRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Post prepares an export of service accounts using the filtering specified in the query parameters. The URI of the export can be found in the returned Location header. This URI is valid for 2 minutes after being generated.
+// Post prepares an export of service accounts using the filtering specified in the query parameters. The URI of the export can be found in the returned Location header. This URI is valid for 2 minutes after being generated and can be used for a single download.
 // returns a ErrorReport error when the service returns a 4XX or 5XX status code
 func (m *ExportRequestBuilder) Post(ctx context.Context, requestConfiguration *ExportRequestBuilderPostRequestConfiguration) error {
 	requestInfo, err := m.ToPostRequestInformation(ctx, requestConfiguration)
@@ -119,7 +119,7 @@ func (m *ExportRequestBuilder) Post(ctx context.Context, requestConfiguration *E
 	return nil
 }
 
-// ToPostRequestInformation prepares an export of service accounts using the filtering specified in the query parameters. The URI of the export can be found in the returned Location header. This URI is valid for 2 minutes after being generated.
+// ToPostRequestInformation prepares an export of service accounts using the filtering specified in the query parameters. The URI of the export can be found in the returned Location header. This URI is valid for 2 minutes after being generated and can be used for a single download.
 // returns a *RequestInformation when successful
 func (m *ExportRequestBuilder) ToPostRequestInformation(ctx context.Context, requestConfiguration *ExportRequestBuilderPostRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
@@ -130,7 +130,7 @@ func (m *ExportRequestBuilder) ToPostRequestInformation(ctx context.Context, req
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
 	return requestInfo, nil
 }
 

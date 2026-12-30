@@ -7,10 +7,11 @@ type PostAdditionalQueryParameterType int
 
 const (
 	AUDIT_POSTADDITIONALQUERYPARAMETERTYPE PostAdditionalQueryParameterType = iota
+	MISSINGACCOUNTCOUNT_POSTADDITIONALQUERYPARAMETERTYPE
 )
 
 func (i PostAdditionalQueryParameterType) String() string {
-	return []string{"audit"}[i]
+	return []string{"audit", "missingAccountCount"}[i]
 }
 
 func ParsePostAdditionalQueryParameterType(v string) (any, error) {
@@ -18,6 +19,8 @@ func ParsePostAdditionalQueryParameterType(v string) (any, error) {
 	switch v {
 	case "audit":
 		result = AUDIT_POSTADDITIONALQUERYPARAMETERTYPE
+	case "missingAccountCount":
+		result = MISSINGACCOUNTCOUNT_POSTADDITIONALQUERYPARAMETERTYPE
 	default:
 		return nil, nil
 	}

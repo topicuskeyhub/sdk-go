@@ -41,7 +41,7 @@ type ProfileprovisioningRequestBuilderGetQueryParameters struct {
 	Id []int64 "uriparametername:\"id\""
 	// Only return records that have been modified since the given instant.
 	ModifiedSince []i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time "uriparametername:\"modifiedSince\""
-	// Filter access profile provisioning links on organizational units of the group on system, specified by id.
+	// Filter access profile provisioning links on the organizational unit of the group that owns their access profile, specified by id. This parameter is automatically set and primarily used for security permission enforcement.
 	OrganizationalUnitForEnforcement []int64 "uriparametername:\"organizationalUnitForEnforcement\""
 	// Filter access profile provisioning links for which the given groups are owner, specified by id. This parameter supports composition with all parameters from the access profile resource.
 	OwnedBy []int64 "uriparametername:\"ownedBy\""
@@ -141,7 +141,7 @@ func (m *ProfileprovisioningRequestBuilder) ToGetRequestInformation(ctx context.
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
 	return requestInfo, nil
 }
 

@@ -120,6 +120,10 @@ func CreateLinkableFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f4
 					return NewIdentityAccountAttributeRule(), nil
 				case "identity.AccountAttributeValue":
 					return NewIdentityAccountAttributeValue(), nil
+				case "identity.EmploymentAttributeDefinition":
+					return NewIdentityEmploymentAttributeDefinition(), nil
+				case "identity.EmploymentAttributeDefinitionPrimer":
+					return NewIdentityEmploymentAttributeDefinitionPrimer(), nil
 				case "identity.Identity":
 					return NewIdentityIdentity(), nil
 				case "identitysource.AFASIdentitySource":
@@ -140,6 +144,8 @@ func CreateLinkableFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f4
 					return NewItsmItsmSystem(), nil
 				case "itsm.ItsmSystemPrimer":
 					return NewItsmItsmSystemPrimer(), nil
+				case "itsm.ItsmWorkflow":
+					return NewItsmItsmWorkflow(), nil
 				case "itsm.ItsmWorkflowType":
 					return NewItsmItsmWorkflowType(), nil
 				case "itsm.ItsmWorkflowTypePrimer":
@@ -176,10 +182,18 @@ func CreateLinkableFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f4
 					return NewProfileAccessProfile(), nil
 				case "profile.AccessProfileAccount":
 					return NewProfileAccessProfileAccount(), nil
+				case "profile.AccessProfileAccountLifecycleAction":
+					return NewProfileAccessProfileAccountLifecycleAction(), nil
 				case "profile.AccessProfileAccountPrediction":
 					return NewProfileAccessProfileAccountPrediction(), nil
 				case "profile.AccessProfileClient":
 					return NewProfileAccessProfileClient(), nil
+				case "profile.AccessProfileDeleteAccountLifecycleAction":
+					return NewProfileAccessProfileDeleteAccountLifecycleAction(), nil
+				case "profile.AccessProfileDisableAccountLifecycleAction":
+					return NewProfileAccessProfileDisableAccountLifecycleAction(), nil
+				case "profile.AccessProfileEnableAccountLifecycleAction":
+					return NewProfileAccessProfileEnableAccountLifecycleAction(), nil
 				case "profile.AccessProfileGroup":
 					return NewProfileAccessProfileGroup(), nil
 				case "profile.AccessProfileItsmLifecycleAction":
@@ -190,12 +204,16 @@ func CreateLinkableFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f4
 					return NewProfileAccessProfileLifecycleAction(), nil
 				case "profile.AccessProfileLifecycleEvent":
 					return NewProfileAccessProfileLifecycleEvent(), nil
+				case "profile.AccessProfileMailingLifecycleAction":
+					return NewProfileAccessProfileMailingLifecycleAction(), nil
 				case "profile.AccessProfileMailLifecycleAction":
 					return NewProfileAccessProfileMailLifecycleAction(), nil
 				case "profile.AccessProfilePrimer":
 					return NewProfileAccessProfilePrimer(), nil
 				case "profile.AccessProfileProvisioning":
 					return NewProfileAccessProfileProvisioning(), nil
+				case "profile.AccessProfileSendRegistrationLinkLifecycleAction":
+					return NewProfileAccessProfileSendRegistrationLinkLifecycleAction(), nil
 				case "profile.AccountAccessProfile":
 					return NewProfileAccountAccessProfile(), nil
 				case "profile.AccountLifecycleEvent":
@@ -332,6 +350,8 @@ func CreateLinkableFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f4
 					return NewRequestTransferProvisionedSystemOwnershipRequest(), nil
 				case "request.TransferServiceAccountAdministrationRequest":
 					return NewRequestTransferServiceAccountAdministrationRequest(), nil
+				case "request.UpdateAccessProfileGroupRequest":
+					return NewRequestUpdateAccessProfileGroupRequest(), nil
 				case "request.UpdateGroupMembershipRequest":
 					return NewRequestUpdateGroupMembershipRequest(), nil
 				case "request.UpdateLicenseRequest":

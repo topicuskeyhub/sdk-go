@@ -151,7 +151,7 @@ func (m *ItsmworkflowtypeRequestBuilder) ToGetRequestInformation(ctx context.Con
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
 	return requestInfo, nil
 }
 

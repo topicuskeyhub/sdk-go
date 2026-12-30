@@ -16,6 +16,7 @@ import (
 	ifdfb91cbbf9b2d09fc5fb9b2405c3a72348d071234970eca4305212177f72cf2 "github.com/topicuskeyhub/sdk-go/client"
 	i9acdc2253f5a58228075fc1e46bdd8aca4f69569179560e0bf2e87d0811bfc18 "github.com/topicuskeyhub/sdk-go/deletedvaultholder"
 	ib7bf253b601139c5fca70bba4f4843e6731e3522bee75715df4b77d2107eff28 "github.com/topicuskeyhub/sdk-go/directory"
+	if1f209f9390bbd5baccea0ba5025089dff7cb6b81e0252a9906fbf7b5408e135 "github.com/topicuskeyhub/sdk-go/employmentattributedef"
 	ie19695769860c2ce81c94e08d7b1cdbbd24da28301e01a4408a5565b07ee913d "github.com/topicuskeyhub/sdk-go/export"
 	i6f1edc8cb6d249770cb1634d5c07b8945f2349df7d873c8e22898a5bfd8123aa "github.com/topicuskeyhub/sdk-go/group"
 	i3786de14b5891e0b6237ed5a04286048bb7ccab8227911414f7bb8f1e165a7c0 "github.com/topicuskeyhub/sdk-go/groupclassification"
@@ -24,6 +25,7 @@ import (
 	i8203ffcf188d76703152f9ce625e3b250b0df75b66364a0f3589cc6d00ce0e8e "github.com/topicuskeyhub/sdk-go/identitysource"
 	ia9c84b329cdbc7e9961b248161459b4dfb0d53b98e1b471cd7c10b6d027a90d3 "github.com/topicuskeyhub/sdk-go/info"
 	i648dd543bc7f6600f20f3ec0a10d6d33a642d84d26403a7be879b641d8fd8419 "github.com/topicuskeyhub/sdk-go/itsmsystem"
+	i4959d61ef906f5d471ad51b2534cb6ddf101249ddddc79240a369975e41d8db9 "github.com/topicuskeyhub/sdk-go/itsmworkflow"
 	ie38cbdaaf617115f308a3b9306898b262053976db2063eac7d2e76595ec7620f "github.com/topicuskeyhub/sdk-go/itsmworkflowtype"
 	i385775f507ab02e04cf3e40e8696ee406fb1371e877539b6dfbde0c8e4b123b2 "github.com/topicuskeyhub/sdk-go/launchpadtile"
 	i98ee0f07cd6158c2879ae08ef6a731b5a05b3610b774bf729ac7c7bf7d1efa2c "github.com/topicuskeyhub/sdk-go/numberseq"
@@ -117,6 +119,12 @@ func (m *KeyHubClient) Directory() *ib7bf253b601139c5fca70bba4f4843e6731e3522bee
 	return ib7bf253b601139c5fca70bba4f4843e6731e3522bee75715df4b77d2107eff28.NewDirectoryRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
+// Employmentattributedef the employmentattributedef property
+// returns a *EmploymentattributedefRequestBuilder when successful
+func (m *KeyHubClient) Employmentattributedef() *if1f209f9390bbd5baccea0ba5025089dff7cb6b81e0252a9906fbf7b5408e135.EmploymentattributedefRequestBuilder {
+	return if1f209f9390bbd5baccea0ba5025089dff7cb6b81e0252a9906fbf7b5408e135.NewEmploymentattributedefRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // Export the export property
 // returns a *ExportRequestBuilder when successful
 func (m *KeyHubClient) Export() *ie19695769860c2ce81c94e08d7b1cdbbd24da28301e01a4408a5565b07ee913d.ExportRequestBuilder {
@@ -163,6 +171,12 @@ func (m *KeyHubClient) Info() *ia9c84b329cdbc7e9961b248161459b4dfb0d53b98e1b471c
 // returns a *ItsmsystemRequestBuilder when successful
 func (m *KeyHubClient) Itsmsystem() *i648dd543bc7f6600f20f3ec0a10d6d33a642d84d26403a7be879b641d8fd8419.ItsmsystemRequestBuilder {
 	return i648dd543bc7f6600f20f3ec0a10d6d33a642d84d26403a7be879b641d8fd8419.NewItsmsystemRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
+// Itsmworkflow the itsmworkflow property
+// returns a *ItsmworkflowRequestBuilder when successful
+func (m *KeyHubClient) Itsmworkflow() *i4959d61ef906f5d471ad51b2534cb6ddf101249ddddc79240a369975e41d8db9.ItsmworkflowRequestBuilder {
+	return i4959d61ef906f5d471ad51b2534cb6ddf101249ddddc79240a369975e41d8db9.NewItsmworkflowRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
 // Itsmworkflowtype the itsmworkflowtype property

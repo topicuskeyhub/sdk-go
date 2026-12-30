@@ -7,10 +7,11 @@ type GetAdditionalQueryParameterType int
 
 const (
 	AUDIT_GETADDITIONALQUERYPARAMETERTYPE GetAdditionalQueryParameterType = iota
+	MISSINGACCOUNTCOUNT_GETADDITIONALQUERYPARAMETERTYPE
 )
 
 func (i GetAdditionalQueryParameterType) String() string {
-	return []string{"audit"}[i]
+	return []string{"audit", "missingAccountCount"}[i]
 }
 
 func ParseGetAdditionalQueryParameterType(v string) (any, error) {
@@ -18,6 +19,8 @@ func ParseGetAdditionalQueryParameterType(v string) (any, error) {
 	switch v {
 	case "audit":
 		result = AUDIT_GETADDITIONALQUERYPARAMETERTYPE
+	case "missingAccountCount":
+		result = MISSINGACCOUNTCOUNT_GETADDITIONALQUERYPARAMETERTYPE
 	default:
 		return nil, nil
 	}

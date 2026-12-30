@@ -5,18 +5,29 @@ package models
 
 import (
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
+	i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e "time"
 )
 
 type IdentitysourceAFASIdentitySource struct {
 	IdentitysourceIdentitySource
 	// The attributes property
 	attributes []MiscAttributeCustomizationable
+	// The clientId property
+	clientId *string
+	// The clientSecret property
+	clientSecret *string
+	// The employmentAttributeMappings property
+	employmentAttributeMappings []IdentitysourceIdentitySourceEmploymentAttributeMappingable
+	// The formerEmployeeGracePeriod property
+	formerEmployeeGracePeriod IdentitysourceAFASIdentitySource_formerEmployeeGracePeriodable
+	// The fullSyncSchedule property
+	fullSyncSchedule *string
 	// The identifier property
 	identifier IdentityAccountAttributeDefinitionable
+	// The lastFullReadAt property
+	lastFullReadAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// The schedule property
 	schedule *string
-	// The token property
-	token *string
 	// The url property
 	url *string
 }
@@ -43,6 +54,24 @@ func (m *IdentitysourceAFASIdentitySource) GetAttributes() []MiscAttributeCustom
 	return m.attributes
 }
 
+// GetClientId gets the clientId property value. The clientId property
+// returns a *string when successful
+func (m *IdentitysourceAFASIdentitySource) GetClientId() *string {
+	return m.clientId
+}
+
+// GetClientSecret gets the clientSecret property value. The clientSecret property
+// returns a *string when successful
+func (m *IdentitysourceAFASIdentitySource) GetClientSecret() *string {
+	return m.clientSecret
+}
+
+// GetEmploymentAttributeMappings gets the employmentAttributeMappings property value. The employmentAttributeMappings property
+// returns a []IdentitysourceIdentitySourceEmploymentAttributeMappingable when successful
+func (m *IdentitysourceAFASIdentitySource) GetEmploymentAttributeMappings() []IdentitysourceIdentitySourceEmploymentAttributeMappingable {
+	return m.employmentAttributeMappings
+}
+
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *IdentitysourceAFASIdentitySource) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
@@ -63,6 +92,62 @@ func (m *IdentitysourceAFASIdentitySource) GetFieldDeserializers() map[string]fu
 		}
 		return nil
 	}
+	res["clientId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetClientId(val)
+		}
+		return nil
+	}
+	res["clientSecret"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetClientSecret(val)
+		}
+		return nil
+	}
+	res["employmentAttributeMappings"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfObjectValues(CreateIdentitysourceIdentitySourceEmploymentAttributeMappingFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]IdentitysourceIdentitySourceEmploymentAttributeMappingable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(IdentitysourceIdentitySourceEmploymentAttributeMappingable)
+				}
+			}
+			m.SetEmploymentAttributeMappings(res)
+		}
+		return nil
+	}
+	res["formerEmployeeGracePeriod"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateIdentitysourceAFASIdentitySource_formerEmployeeGracePeriodFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetFormerEmployeeGracePeriod(val.(IdentitysourceAFASIdentitySource_formerEmployeeGracePeriodable))
+		}
+		return nil
+	}
+	res["fullSyncSchedule"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetFullSyncSchedule(val)
+		}
+		return nil
+	}
 	res["identifier"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetObjectValue(CreateIdentityAccountAttributeDefinitionFromDiscriminatorValue)
 		if err != nil {
@@ -73,6 +158,16 @@ func (m *IdentitysourceAFASIdentitySource) GetFieldDeserializers() map[string]fu
 		}
 		return nil
 	}
+	res["lastFullReadAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetTimeValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetLastFullReadAt(val)
+		}
+		return nil
+	}
 	res["schedule"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -80,16 +175,6 @@ func (m *IdentitysourceAFASIdentitySource) GetFieldDeserializers() map[string]fu
 		}
 		if val != nil {
 			m.SetSchedule(val)
-		}
-		return nil
-	}
-	res["token"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetStringValue()
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetToken(val)
 		}
 		return nil
 	}
@@ -106,22 +191,34 @@ func (m *IdentitysourceAFASIdentitySource) GetFieldDeserializers() map[string]fu
 	return res
 }
 
+// GetFormerEmployeeGracePeriod gets the formerEmployeeGracePeriod property value. The formerEmployeeGracePeriod property
+// returns a IdentitysourceAFASIdentitySource_formerEmployeeGracePeriodable when successful
+func (m *IdentitysourceAFASIdentitySource) GetFormerEmployeeGracePeriod() IdentitysourceAFASIdentitySource_formerEmployeeGracePeriodable {
+	return m.formerEmployeeGracePeriod
+}
+
+// GetFullSyncSchedule gets the fullSyncSchedule property value. The fullSyncSchedule property
+// returns a *string when successful
+func (m *IdentitysourceAFASIdentitySource) GetFullSyncSchedule() *string {
+	return m.fullSyncSchedule
+}
+
 // GetIdentifier gets the identifier property value. The identifier property
 // returns a IdentityAccountAttributeDefinitionable when successful
 func (m *IdentitysourceAFASIdentitySource) GetIdentifier() IdentityAccountAttributeDefinitionable {
 	return m.identifier
 }
 
+// GetLastFullReadAt gets the lastFullReadAt property value. The lastFullReadAt property
+// returns a *Time when successful
+func (m *IdentitysourceAFASIdentitySource) GetLastFullReadAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
+	return m.lastFullReadAt
+}
+
 // GetSchedule gets the schedule property value. The schedule property
 // returns a *string when successful
 func (m *IdentitysourceAFASIdentitySource) GetSchedule() *string {
 	return m.schedule
-}
-
-// GetToken gets the token property value. The token property
-// returns a *string when successful
-func (m *IdentitysourceAFASIdentitySource) GetToken() *string {
-	return m.token
 }
 
 // GetUrl gets the url property value. The url property
@@ -149,6 +246,42 @@ func (m *IdentitysourceAFASIdentitySource) Serialize(writer i878a80d2330e89d2689
 		}
 	}
 	{
+		err = writer.WriteStringValue("clientId", m.GetClientId())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err = writer.WriteStringValue("clientSecret", m.GetClientSecret())
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetEmploymentAttributeMappings() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetEmploymentAttributeMappings()))
+		for i, v := range m.GetEmploymentAttributeMappings() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
+		}
+		err = writer.WriteCollectionOfObjectValues("employmentAttributeMappings", cast)
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err = writer.WriteObjectValue("formerEmployeeGracePeriod", m.GetFormerEmployeeGracePeriod())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err = writer.WriteStringValue("fullSyncSchedule", m.GetFullSyncSchedule())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err = writer.WriteObjectValue("identifier", m.GetIdentifier())
 		if err != nil {
 			return err
@@ -156,12 +289,6 @@ func (m *IdentitysourceAFASIdentitySource) Serialize(writer i878a80d2330e89d2689
 	}
 	{
 		err = writer.WriteStringValue("schedule", m.GetSchedule())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err = writer.WriteStringValue("token", m.GetToken())
 		if err != nil {
 			return err
 		}
@@ -180,19 +307,44 @@ func (m *IdentitysourceAFASIdentitySource) SetAttributes(value []MiscAttributeCu
 	m.attributes = value
 }
 
+// SetClientId sets the clientId property value. The clientId property
+func (m *IdentitysourceAFASIdentitySource) SetClientId(value *string) {
+	m.clientId = value
+}
+
+// SetClientSecret sets the clientSecret property value. The clientSecret property
+func (m *IdentitysourceAFASIdentitySource) SetClientSecret(value *string) {
+	m.clientSecret = value
+}
+
+// SetEmploymentAttributeMappings sets the employmentAttributeMappings property value. The employmentAttributeMappings property
+func (m *IdentitysourceAFASIdentitySource) SetEmploymentAttributeMappings(value []IdentitysourceIdentitySourceEmploymentAttributeMappingable) {
+	m.employmentAttributeMappings = value
+}
+
+// SetFormerEmployeeGracePeriod sets the formerEmployeeGracePeriod property value. The formerEmployeeGracePeriod property
+func (m *IdentitysourceAFASIdentitySource) SetFormerEmployeeGracePeriod(value IdentitysourceAFASIdentitySource_formerEmployeeGracePeriodable) {
+	m.formerEmployeeGracePeriod = value
+}
+
+// SetFullSyncSchedule sets the fullSyncSchedule property value. The fullSyncSchedule property
+func (m *IdentitysourceAFASIdentitySource) SetFullSyncSchedule(value *string) {
+	m.fullSyncSchedule = value
+}
+
 // SetIdentifier sets the identifier property value. The identifier property
 func (m *IdentitysourceAFASIdentitySource) SetIdentifier(value IdentityAccountAttributeDefinitionable) {
 	m.identifier = value
 }
 
+// SetLastFullReadAt sets the lastFullReadAt property value. The lastFullReadAt property
+func (m *IdentitysourceAFASIdentitySource) SetLastFullReadAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
+	m.lastFullReadAt = value
+}
+
 // SetSchedule sets the schedule property value. The schedule property
 func (m *IdentitysourceAFASIdentitySource) SetSchedule(value *string) {
 	m.schedule = value
-}
-
-// SetToken sets the token property value. The token property
-func (m *IdentitysourceAFASIdentitySource) SetToken(value *string) {
-	m.token = value
 }
 
 // SetUrl sets the url property value. The url property
@@ -204,13 +356,23 @@ type IdentitysourceAFASIdentitySourceable interface {
 	IdentitysourceIdentitySourceable
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetAttributes() []MiscAttributeCustomizationable
+	GetClientId() *string
+	GetClientSecret() *string
+	GetEmploymentAttributeMappings() []IdentitysourceIdentitySourceEmploymentAttributeMappingable
+	GetFormerEmployeeGracePeriod() IdentitysourceAFASIdentitySource_formerEmployeeGracePeriodable
+	GetFullSyncSchedule() *string
 	GetIdentifier() IdentityAccountAttributeDefinitionable
+	GetLastFullReadAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetSchedule() *string
-	GetToken() *string
 	GetUrl() *string
 	SetAttributes(value []MiscAttributeCustomizationable)
+	SetClientId(value *string)
+	SetClientSecret(value *string)
+	SetEmploymentAttributeMappings(value []IdentitysourceIdentitySourceEmploymentAttributeMappingable)
+	SetFormerEmployeeGracePeriod(value IdentitysourceAFASIdentitySource_formerEmployeeGracePeriodable)
+	SetFullSyncSchedule(value *string)
 	SetIdentifier(value IdentityAccountAttributeDefinitionable)
+	SetLastFullReadAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetSchedule(value *string)
-	SetToken(value *string)
 	SetUrl(value *string)
 }

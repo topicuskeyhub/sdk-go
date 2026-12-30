@@ -5,22 +5,41 @@ package models
 
 import (
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91 "github.com/microsoft/kiota-abstractions-go/serialization"
+	i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e "time"
 )
 
 type IdentitysourceYouForceIdentitySource struct {
 	IdentitysourceIdentitySource
+	// The attributes property
+	attributes []MiscAttributeCustomizationable
 	// The clientId property
 	clientId *string
 	// The clientSecret property
 	clientSecret *string
+	// The employmentAttributeMappings property
+	employmentAttributeMappings []IdentitysourceIdentitySourceEmploymentAttributeMappingable
+	// The formerEmployeeGracePeriod property
+	formerEmployeeGracePeriod IdentitysourceYouForceIdentitySource_formerEmployeeGracePeriodable
+	// The fullSyncSchedule property
+	fullSyncSchedule *string
 	// The identifier property
 	identifier IdentityAccountAttributeDefinitionable
+	// The lastFullReadAt property
+	lastFullReadAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	// The privateEmailTypes property
+	privateEmailTypes *string
+	// The privatePhoneTypes property
+	privatePhoneTypes *string
 	// The schedule property
 	schedule *string
 	// The tenantId property
 	tenantId *string
 	// The url property
 	url *string
+	// The workEmailTypes property
+	workEmailTypes *string
+	// The workPhoneTypes property
+	workPhoneTypes *string
 }
 
 // NewIdentitysourceYouForceIdentitySource instantiates a new IdentitysourceYouForceIdentitySource and sets the default values.
@@ -39,6 +58,12 @@ func CreateIdentitysourceYouForceIdentitySourceFromDiscriminatorValue(parseNode 
 	return NewIdentitysourceYouForceIdentitySource(), nil
 }
 
+// GetAttributes gets the attributes property value. The attributes property
+// returns a []MiscAttributeCustomizationable when successful
+func (m *IdentitysourceYouForceIdentitySource) GetAttributes() []MiscAttributeCustomizationable {
+	return m.attributes
+}
+
 // GetClientId gets the clientId property value. The clientId property
 // returns a *string when successful
 func (m *IdentitysourceYouForceIdentitySource) GetClientId() *string {
@@ -51,10 +76,32 @@ func (m *IdentitysourceYouForceIdentitySource) GetClientSecret() *string {
 	return m.clientSecret
 }
 
+// GetEmploymentAttributeMappings gets the employmentAttributeMappings property value. The employmentAttributeMappings property
+// returns a []IdentitysourceIdentitySourceEmploymentAttributeMappingable when successful
+func (m *IdentitysourceYouForceIdentitySource) GetEmploymentAttributeMappings() []IdentitysourceIdentitySourceEmploymentAttributeMappingable {
+	return m.employmentAttributeMappings
+}
+
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *IdentitysourceYouForceIdentitySource) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := m.IdentitysourceIdentitySource.GetFieldDeserializers()
+	res["attributes"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfObjectValues(CreateMiscAttributeCustomizationFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]MiscAttributeCustomizationable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(MiscAttributeCustomizationable)
+				}
+			}
+			m.SetAttributes(res)
+		}
+		return nil
+	}
 	res["clientId"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -75,6 +122,42 @@ func (m *IdentitysourceYouForceIdentitySource) GetFieldDeserializers() map[strin
 		}
 		return nil
 	}
+	res["employmentAttributeMappings"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfObjectValues(CreateIdentitysourceIdentitySourceEmploymentAttributeMappingFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]IdentitysourceIdentitySourceEmploymentAttributeMappingable, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = v.(IdentitysourceIdentitySourceEmploymentAttributeMappingable)
+				}
+			}
+			m.SetEmploymentAttributeMappings(res)
+		}
+		return nil
+	}
+	res["formerEmployeeGracePeriod"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateIdentitysourceYouForceIdentitySource_formerEmployeeGracePeriodFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetFormerEmployeeGracePeriod(val.(IdentitysourceYouForceIdentitySource_formerEmployeeGracePeriodable))
+		}
+		return nil
+	}
+	res["fullSyncSchedule"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetFullSyncSchedule(val)
+		}
+		return nil
+	}
 	res["identifier"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetObjectValue(CreateIdentityAccountAttributeDefinitionFromDiscriminatorValue)
 		if err != nil {
@@ -82,6 +165,36 @@ func (m *IdentitysourceYouForceIdentitySource) GetFieldDeserializers() map[strin
 		}
 		if val != nil {
 			m.SetIdentifier(val.(IdentityAccountAttributeDefinitionable))
+		}
+		return nil
+	}
+	res["lastFullReadAt"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetTimeValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetLastFullReadAt(val)
+		}
+		return nil
+	}
+	res["privateEmailTypes"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPrivateEmailTypes(val)
+		}
+		return nil
+	}
+	res["privatePhoneTypes"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPrivatePhoneTypes(val)
 		}
 		return nil
 	}
@@ -115,13 +228,63 @@ func (m *IdentitysourceYouForceIdentitySource) GetFieldDeserializers() map[strin
 		}
 		return nil
 	}
+	res["workEmailTypes"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetWorkEmailTypes(val)
+		}
+		return nil
+	}
+	res["workPhoneTypes"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetWorkPhoneTypes(val)
+		}
+		return nil
+	}
 	return res
+}
+
+// GetFormerEmployeeGracePeriod gets the formerEmployeeGracePeriod property value. The formerEmployeeGracePeriod property
+// returns a IdentitysourceYouForceIdentitySource_formerEmployeeGracePeriodable when successful
+func (m *IdentitysourceYouForceIdentitySource) GetFormerEmployeeGracePeriod() IdentitysourceYouForceIdentitySource_formerEmployeeGracePeriodable {
+	return m.formerEmployeeGracePeriod
+}
+
+// GetFullSyncSchedule gets the fullSyncSchedule property value. The fullSyncSchedule property
+// returns a *string when successful
+func (m *IdentitysourceYouForceIdentitySource) GetFullSyncSchedule() *string {
+	return m.fullSyncSchedule
 }
 
 // GetIdentifier gets the identifier property value. The identifier property
 // returns a IdentityAccountAttributeDefinitionable when successful
 func (m *IdentitysourceYouForceIdentitySource) GetIdentifier() IdentityAccountAttributeDefinitionable {
 	return m.identifier
+}
+
+// GetLastFullReadAt gets the lastFullReadAt property value. The lastFullReadAt property
+// returns a *Time when successful
+func (m *IdentitysourceYouForceIdentitySource) GetLastFullReadAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
+	return m.lastFullReadAt
+}
+
+// GetPrivateEmailTypes gets the privateEmailTypes property value. The privateEmailTypes property
+// returns a *string when successful
+func (m *IdentitysourceYouForceIdentitySource) GetPrivateEmailTypes() *string {
+	return m.privateEmailTypes
+}
+
+// GetPrivatePhoneTypes gets the privatePhoneTypes property value. The privatePhoneTypes property
+// returns a *string when successful
+func (m *IdentitysourceYouForceIdentitySource) GetPrivatePhoneTypes() *string {
+	return m.privatePhoneTypes
 }
 
 // GetSchedule gets the schedule property value. The schedule property
@@ -142,11 +305,35 @@ func (m *IdentitysourceYouForceIdentitySource) GetUrl() *string {
 	return m.url
 }
 
+// GetWorkEmailTypes gets the workEmailTypes property value. The workEmailTypes property
+// returns a *string when successful
+func (m *IdentitysourceYouForceIdentitySource) GetWorkEmailTypes() *string {
+	return m.workEmailTypes
+}
+
+// GetWorkPhoneTypes gets the workPhoneTypes property value. The workPhoneTypes property
+// returns a *string when successful
+func (m *IdentitysourceYouForceIdentitySource) GetWorkPhoneTypes() *string {
+	return m.workPhoneTypes
+}
+
 // Serialize serializes information the current object
 func (m *IdentitysourceYouForceIdentitySource) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	err := m.IdentitysourceIdentitySource.Serialize(writer)
 	if err != nil {
 		return err
+	}
+	if m.GetAttributes() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetAttributes()))
+		for i, v := range m.GetAttributes() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
+		}
+		err = writer.WriteCollectionOfObjectValues("attributes", cast)
+		if err != nil {
+			return err
+		}
 	}
 	{
 		err = writer.WriteStringValue("clientId", m.GetClientId())
@@ -160,8 +347,44 @@ func (m *IdentitysourceYouForceIdentitySource) Serialize(writer i878a80d2330e89d
 			return err
 		}
 	}
+	if m.GetEmploymentAttributeMappings() != nil {
+		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetEmploymentAttributeMappings()))
+		for i, v := range m.GetEmploymentAttributeMappings() {
+			if v != nil {
+				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+			}
+		}
+		err = writer.WriteCollectionOfObjectValues("employmentAttributeMappings", cast)
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err = writer.WriteObjectValue("formerEmployeeGracePeriod", m.GetFormerEmployeeGracePeriod())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err = writer.WriteStringValue("fullSyncSchedule", m.GetFullSyncSchedule())
+		if err != nil {
+			return err
+		}
+	}
 	{
 		err = writer.WriteObjectValue("identifier", m.GetIdentifier())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err = writer.WriteStringValue("privateEmailTypes", m.GetPrivateEmailTypes())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err = writer.WriteStringValue("privatePhoneTypes", m.GetPrivatePhoneTypes())
 		if err != nil {
 			return err
 		}
@@ -184,7 +407,24 @@ func (m *IdentitysourceYouForceIdentitySource) Serialize(writer i878a80d2330e89d
 			return err
 		}
 	}
+	{
+		err = writer.WriteStringValue("workEmailTypes", m.GetWorkEmailTypes())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err = writer.WriteStringValue("workPhoneTypes", m.GetWorkPhoneTypes())
+		if err != nil {
+			return err
+		}
+	}
 	return nil
+}
+
+// SetAttributes sets the attributes property value. The attributes property
+func (m *IdentitysourceYouForceIdentitySource) SetAttributes(value []MiscAttributeCustomizationable) {
+	m.attributes = value
 }
 
 // SetClientId sets the clientId property value. The clientId property
@@ -197,9 +437,39 @@ func (m *IdentitysourceYouForceIdentitySource) SetClientSecret(value *string) {
 	m.clientSecret = value
 }
 
+// SetEmploymentAttributeMappings sets the employmentAttributeMappings property value. The employmentAttributeMappings property
+func (m *IdentitysourceYouForceIdentitySource) SetEmploymentAttributeMappings(value []IdentitysourceIdentitySourceEmploymentAttributeMappingable) {
+	m.employmentAttributeMappings = value
+}
+
+// SetFormerEmployeeGracePeriod sets the formerEmployeeGracePeriod property value. The formerEmployeeGracePeriod property
+func (m *IdentitysourceYouForceIdentitySource) SetFormerEmployeeGracePeriod(value IdentitysourceYouForceIdentitySource_formerEmployeeGracePeriodable) {
+	m.formerEmployeeGracePeriod = value
+}
+
+// SetFullSyncSchedule sets the fullSyncSchedule property value. The fullSyncSchedule property
+func (m *IdentitysourceYouForceIdentitySource) SetFullSyncSchedule(value *string) {
+	m.fullSyncSchedule = value
+}
+
 // SetIdentifier sets the identifier property value. The identifier property
 func (m *IdentitysourceYouForceIdentitySource) SetIdentifier(value IdentityAccountAttributeDefinitionable) {
 	m.identifier = value
+}
+
+// SetLastFullReadAt sets the lastFullReadAt property value. The lastFullReadAt property
+func (m *IdentitysourceYouForceIdentitySource) SetLastFullReadAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
+	m.lastFullReadAt = value
+}
+
+// SetPrivateEmailTypes sets the privateEmailTypes property value. The privateEmailTypes property
+func (m *IdentitysourceYouForceIdentitySource) SetPrivateEmailTypes(value *string) {
+	m.privateEmailTypes = value
+}
+
+// SetPrivatePhoneTypes sets the privatePhoneTypes property value. The privatePhoneTypes property
+func (m *IdentitysourceYouForceIdentitySource) SetPrivatePhoneTypes(value *string) {
+	m.privatePhoneTypes = value
 }
 
 // SetSchedule sets the schedule property value. The schedule property
@@ -217,19 +487,47 @@ func (m *IdentitysourceYouForceIdentitySource) SetUrl(value *string) {
 	m.url = value
 }
 
+// SetWorkEmailTypes sets the workEmailTypes property value. The workEmailTypes property
+func (m *IdentitysourceYouForceIdentitySource) SetWorkEmailTypes(value *string) {
+	m.workEmailTypes = value
+}
+
+// SetWorkPhoneTypes sets the workPhoneTypes property value. The workPhoneTypes property
+func (m *IdentitysourceYouForceIdentitySource) SetWorkPhoneTypes(value *string) {
+	m.workPhoneTypes = value
+}
+
 type IdentitysourceYouForceIdentitySourceable interface {
 	IdentitysourceIdentitySourceable
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetAttributes() []MiscAttributeCustomizationable
 	GetClientId() *string
 	GetClientSecret() *string
+	GetEmploymentAttributeMappings() []IdentitysourceIdentitySourceEmploymentAttributeMappingable
+	GetFormerEmployeeGracePeriod() IdentitysourceYouForceIdentitySource_formerEmployeeGracePeriodable
+	GetFullSyncSchedule() *string
 	GetIdentifier() IdentityAccountAttributeDefinitionable
+	GetLastFullReadAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	GetPrivateEmailTypes() *string
+	GetPrivatePhoneTypes() *string
 	GetSchedule() *string
 	GetTenantId() *string
 	GetUrl() *string
+	GetWorkEmailTypes() *string
+	GetWorkPhoneTypes() *string
+	SetAttributes(value []MiscAttributeCustomizationable)
 	SetClientId(value *string)
 	SetClientSecret(value *string)
+	SetEmploymentAttributeMappings(value []IdentitysourceIdentitySourceEmploymentAttributeMappingable)
+	SetFormerEmployeeGracePeriod(value IdentitysourceYouForceIdentitySource_formerEmployeeGracePeriodable)
+	SetFullSyncSchedule(value *string)
 	SetIdentifier(value IdentityAccountAttributeDefinitionable)
+	SetLastFullReadAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
+	SetPrivateEmailTypes(value *string)
+	SetPrivatePhoneTypes(value *string)
 	SetSchedule(value *string)
 	SetTenantId(value *string)
 	SetUrl(value *string)
+	SetWorkEmailTypes(value *string)
+	SetWorkPhoneTypes(value *string)
 }

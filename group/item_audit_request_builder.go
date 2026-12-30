@@ -51,6 +51,8 @@ type ItemAuditRequestBuilderGetQueryParameters struct {
 	Status []string "uriparametername:\"status\""
 	// Only return audits with a given status.
 	StatusAsAuditGroupAuditStatus []ie2969523f41a2fae7d38164656da4464a9222947e5ea7fbe5cbfbbf94304e5c1.AuditGroupAuditStatus "uriparametername:\"status\""
+	// Only return audits submitted before a given date.
+	SubmittedBefore []i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time "uriparametername:\"submittedBefore\""
 }
 
 // ItemAuditRequestBuilderGetRequestConfiguration configuration for the request such as headers, query parameters, and middleware options.
@@ -110,7 +112,7 @@ func (m *ItemAuditRequestBuilder) ByAuditidInt64(auditid int64) *ItemAuditWithAu
 // NewItemAuditRequestBuilderInternal instantiates a new ItemAuditRequestBuilder and sets the default values.
 func NewItemAuditRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *ItemAuditRequestBuilder {
 	m := &ItemAuditRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/group/{groupid}/audit{?additional*,after*,any*,createdAfter*,createdBefore*,exclude*,group*,id*,lastForGroups*,modifiedSince*,q*,sort*,status*}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/group/{groupid}/audit{?additional*,after*,any*,createdAfter*,createdBefore*,exclude*,group*,id*,lastForGroups*,modifiedSince*,q*,sort*,status*,submittedBefore*}", pathParameters),
 	}
 	return m
 }
@@ -187,7 +189,7 @@ func (m *ItemAuditRequestBuilder) ToGetRequestInformation(ctx context.Context, r
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
 	return requestInfo, nil
 }
 
@@ -202,8 +204,8 @@ func (m *ItemAuditRequestBuilder) ToPostRequestInformation(ctx context.Context, 
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
-	err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/vnd.topicus.keyhub+json;version=89", body)
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
+	err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/vnd.topicus.keyhub+json;version=90", body)
 	if err != nil {
 		return nil, err
 	}

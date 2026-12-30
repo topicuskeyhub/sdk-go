@@ -20,6 +20,8 @@ type ItemGroupRequestBuilder struct {
 
 // ItemGroupRequestBuilderGetQueryParameters queries over all groups the account is member of. The various query parameters can be used to filter the response.
 type ItemGroupRequestBuilderGetQueryParameters struct {
+	// Filter group memberships on the access profile group link that obtained them, specified by id. This parameter supports composition with all parameters from the access profile group resource.
+	AccessProfileGroup []int64 "uriparametername:\"accessProfileGroup\""
 	// Filter group memberships on the given accounts, specified by id. This parameter supports composition with all parameters from the account resource.
 	Account []int64 "uriparametername:\"account\""
 	// Request additional information to be returned for every record.
@@ -53,6 +55,8 @@ type ItemGroupRequestBuilderGetQueryParameters struct {
 	OrganizationalUnit []int64 "uriparametername:\"organizationalUnit\""
 	// Filter records on a complex CQL query.
 	Q []string "uriparametername:\"q\""
+	// Only return group memberships whose revocation by an access profile is or is not pending.
+	RevocationPending []bool "uriparametername:\"revocationPending\""
 	// Filter group memberships on the given rights.
 	// Deprecated: This property is deprecated, use RightsAsGroupGroupRights instead
 	Rights []string "uriparametername:\"rights\""
@@ -104,7 +108,7 @@ func (m *ItemGroupRequestBuilder) ByGroupidInt64(groupid int64) *ItemGroupWithGr
 // NewItemGroupRequestBuilderInternal instantiates a new ItemGroupRequestBuilder and sets the default values.
 func NewItemGroupRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *ItemGroupRequestBuilder {
 	m := &ItemGroupRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/account/{accountid}/group{?account*,additional*,any*,applicableForActivation*,createdAfter*,createdBefore*,exclude*,expiredAt*,group*,groupNameContains*,id*,modifiedSince*,nested*,organizationalUnit*,q*,rights*,signature*,sort*,vaultAccess*}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/account/{accountid}/group{?accessProfileGroup*,account*,additional*,any*,applicableForActivation*,createdAfter*,createdBefore*,exclude*,expiredAt*,group*,groupNameContains*,id*,modifiedSince*,nested*,organizationalUnit*,q*,revocationPending*,rights*,signature*,sort*,vaultAccess*}", pathParameters),
 	}
 	return m
 }
@@ -148,7 +152,7 @@ func (m *ItemGroupRequestBuilder) ToGetRequestInformation(ctx context.Context, r
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
 	return requestInfo, nil
 }
 

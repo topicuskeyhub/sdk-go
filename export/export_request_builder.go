@@ -14,7 +14,7 @@ type ExportRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// ExportRequestBuilderGetQueryParameters downloads the export previously prepared.
+// ExportRequestBuilderGetQueryParameters downloads the export previously prepared. An export can be downloaded only once and the number of simultaneous exports is limited.
 type ExportRequestBuilderGetQueryParameters struct {
 	Export *string "uriparametername:\"export\""
 }
@@ -44,7 +44,7 @@ func NewExportRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371c
 	return NewExportRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Get downloads the export previously prepared.
+// Get downloads the export previously prepared. An export can be downloaded only once and the number of simultaneous exports is limited.
 // returns a []byte when successful
 // returns a ErrorReport error when the service returns a 4XX or 5XX status code
 func (m *ExportRequestBuilder) Get(ctx context.Context, requestConfiguration *ExportRequestBuilderGetRequestConfiguration) ([]byte, error) {
@@ -65,7 +65,7 @@ func (m *ExportRequestBuilder) Get(ctx context.Context, requestConfiguration *Ex
 	return res.([]byte), nil
 }
 
-// ToGetRequestInformation downloads the export previously prepared.
+// ToGetRequestInformation downloads the export previously prepared. An export can be downloaded only once and the number of simultaneous exports is limited.
 // returns a *RequestInformation when successful
 func (m *ExportRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *ExportRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
@@ -76,7 +76,7 @@ func (m *ExportRequestBuilder) ToGetRequestInformation(ctx context.Context, requ
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "text/csv, application/vnd.topicus.keyhub+json;version=89")
+	requestInfo.Headers.TryAdd("Accept", "text/csv, application/vnd.topicus.keyhub+json;version=90")
 	return requestInfo, nil
 }
 

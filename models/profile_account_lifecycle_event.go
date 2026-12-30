@@ -22,12 +22,18 @@ type ProfileAccountLifecycleEvent struct {
 	dueDate *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly
 	// The dueImmediately property
 	dueImmediately *bool
+	// The ITSM lifecycle action whose workflow scheduled the event, when the action of the event follows workflow outcomes.
+	followedActionName *string
 	// The preconditionReason property
 	preconditionReason *ProfileAccessProfileLifecyclePreconditionReason
 	// The subject of the precondition reason, such as the name of a group.
 	preconditionReasonParameter *string
 	// The status property
 	status *ProfileAccessProfileLifecycleEventStatus
+	// The triggeringWorkflowStatus property
+	triggeringWorkflowStatus *ItsmItsmWorkflowStatus
+	// The uuid of the workflow whose end scheduled the event, as long as the workflow is kept.
+	triggeringWorkflowUuid *string
 	// The deadline of a waiting event, after which it fails.
 	waitingUntil *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 }
@@ -148,6 +154,16 @@ func (m *ProfileAccountLifecycleEvent) GetFieldDeserializers() map[string]func(i
 		}
 		return nil
 	}
+	res["followedActionName"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetFollowedActionName(val)
+		}
+		return nil
+	}
 	res["preconditionReason"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetEnumValue(ParseProfileAccessProfileLifecyclePreconditionReason)
 		if err != nil {
@@ -178,6 +194,26 @@ func (m *ProfileAccountLifecycleEvent) GetFieldDeserializers() map[string]func(i
 		}
 		return nil
 	}
+	res["triggeringWorkflowStatus"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseItsmItsmWorkflowStatus)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTriggeringWorkflowStatus(val.(*ItsmItsmWorkflowStatus))
+		}
+		return nil
+	}
+	res["triggeringWorkflowUuid"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTriggeringWorkflowUuid(val)
+		}
+		return nil
+	}
 	res["waitingUntil"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetTimeValue()
 		if err != nil {
@@ -189,6 +225,12 @@ func (m *ProfileAccountLifecycleEvent) GetFieldDeserializers() map[string]func(i
 		return nil
 	}
 	return res
+}
+
+// GetFollowedActionName gets the followedActionName property value. The ITSM lifecycle action whose workflow scheduled the event, when the action of the event follows workflow outcomes.
+// returns a *string when successful
+func (m *ProfileAccountLifecycleEvent) GetFollowedActionName() *string {
+	return m.followedActionName
 }
 
 // GetPreconditionReason gets the preconditionReason property value. The preconditionReason property
@@ -207,6 +249,18 @@ func (m *ProfileAccountLifecycleEvent) GetPreconditionReasonParameter() *string 
 // returns a *ProfileAccessProfileLifecycleEventStatus when successful
 func (m *ProfileAccountLifecycleEvent) GetStatus() *ProfileAccessProfileLifecycleEventStatus {
 	return m.status
+}
+
+// GetTriggeringWorkflowStatus gets the triggeringWorkflowStatus property value. The triggeringWorkflowStatus property
+// returns a *ItsmItsmWorkflowStatus when successful
+func (m *ProfileAccountLifecycleEvent) GetTriggeringWorkflowStatus() *ItsmItsmWorkflowStatus {
+	return m.triggeringWorkflowStatus
+}
+
+// GetTriggeringWorkflowUuid gets the triggeringWorkflowUuid property value. The uuid of the workflow whose end scheduled the event, as long as the workflow is kept.
+// returns a *string when successful
+func (m *ProfileAccountLifecycleEvent) GetTriggeringWorkflowUuid() *string {
+	return m.triggeringWorkflowUuid
 }
 
 // GetWaitingUntil gets the waitingUntil property value. The deadline of a waiting event, after which it fails.
@@ -254,6 +308,13 @@ func (m *ProfileAccountLifecycleEvent) Serialize(writer i878a80d2330e89d26896388
 			return err
 		}
 	}
+	if m.GetTriggeringWorkflowStatus() != nil {
+		cast := (*m.GetTriggeringWorkflowStatus()).String()
+		err = writer.WriteStringValue("triggeringWorkflowStatus", &cast)
+		if err != nil {
+			return err
+		}
+	}
 	return nil
 }
 
@@ -287,6 +348,11 @@ func (m *ProfileAccountLifecycleEvent) SetDueImmediately(value *bool) {
 	m.dueImmediately = value
 }
 
+// SetFollowedActionName sets the followedActionName property value. The ITSM lifecycle action whose workflow scheduled the event, when the action of the event follows workflow outcomes.
+func (m *ProfileAccountLifecycleEvent) SetFollowedActionName(value *string) {
+	m.followedActionName = value
+}
+
 // SetPreconditionReason sets the preconditionReason property value. The preconditionReason property
 func (m *ProfileAccountLifecycleEvent) SetPreconditionReason(value *ProfileAccessProfileLifecyclePreconditionReason) {
 	m.preconditionReason = value
@@ -300,6 +366,16 @@ func (m *ProfileAccountLifecycleEvent) SetPreconditionReasonParameter(value *str
 // SetStatus sets the status property value. The status property
 func (m *ProfileAccountLifecycleEvent) SetStatus(value *ProfileAccessProfileLifecycleEventStatus) {
 	m.status = value
+}
+
+// SetTriggeringWorkflowStatus sets the triggeringWorkflowStatus property value. The triggeringWorkflowStatus property
+func (m *ProfileAccountLifecycleEvent) SetTriggeringWorkflowStatus(value *ItsmItsmWorkflowStatus) {
+	m.triggeringWorkflowStatus = value
+}
+
+// SetTriggeringWorkflowUuid sets the triggeringWorkflowUuid property value. The uuid of the workflow whose end scheduled the event, as long as the workflow is kept.
+func (m *ProfileAccountLifecycleEvent) SetTriggeringWorkflowUuid(value *string) {
+	m.triggeringWorkflowUuid = value
 }
 
 // SetWaitingUntil sets the waitingUntil property value. The deadline of a waiting event, after which it fails.
@@ -316,9 +392,12 @@ type ProfileAccountLifecycleEventable interface {
 	GetAnchor() *ProfileAccessProfileLifecycleAnchor
 	GetDueDate() *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly
 	GetDueImmediately() *bool
+	GetFollowedActionName() *string
 	GetPreconditionReason() *ProfileAccessProfileLifecyclePreconditionReason
 	GetPreconditionReasonParameter() *string
 	GetStatus() *ProfileAccessProfileLifecycleEventStatus
+	GetTriggeringWorkflowStatus() *ItsmItsmWorkflowStatus
+	GetTriggeringWorkflowUuid() *string
 	GetWaitingUntil() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	SetAccessProfile(value ProfileAccessProfilePrimerable)
 	SetActionName(value *string)
@@ -326,8 +405,11 @@ type ProfileAccountLifecycleEventable interface {
 	SetAnchor(value *ProfileAccessProfileLifecycleAnchor)
 	SetDueDate(value *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly)
 	SetDueImmediately(value *bool)
+	SetFollowedActionName(value *string)
 	SetPreconditionReason(value *ProfileAccessProfileLifecyclePreconditionReason)
 	SetPreconditionReasonParameter(value *string)
 	SetStatus(value *ProfileAccessProfileLifecycleEventStatus)
+	SetTriggeringWorkflowStatus(value *ItsmItsmWorkflowStatus)
+	SetTriggeringWorkflowUuid(value *string)
 	SetWaitingUntil(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 }

@@ -15,12 +15,20 @@ type WithProfilegroupItemRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
+// WithProfilegroupItemRequestBuilderDeleteQueryParameters deletes the access profile group link identified by the id. When 'revokeMemberships=true' is passed as query parameter, the group memberships obtained through the link are revoked as well. This is only allowed when the group's managers granted the link permission to revoke. Memberships obtained before KeyHub supported revocation are not revoked.
+type WithProfilegroupItemRequestBuilderDeleteQueryParameters struct {
+	// When true, the group memberships obtained through the link are revoked as well, except memberships obtained before KeyHub supported revocation.
+	RevokeMemberships *bool "uriparametername:\"revokeMemberships\""
+}
+
 // WithProfilegroupItemRequestBuilderDeleteRequestConfiguration configuration for the request such as headers, query parameters, and middleware options.
 type WithProfilegroupItemRequestBuilderDeleteRequestConfiguration struct {
 	// Request headers
 	Headers *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestHeaders
 	// Request options
 	Options []i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestOption
+	// Request query parameters
+	QueryParameters *WithProfilegroupItemRequestBuilderDeleteQueryParameters
 }
 
 // WithProfilegroupItemRequestBuilderGetQueryParameters returns the access profile group link identified by the id.
@@ -45,7 +53,7 @@ type WithProfilegroupItemRequestBuilderGetRequestConfiguration struct {
 // NewWithProfilegroupItemRequestBuilderInternal instantiates a new WithProfilegroupItemRequestBuilder and sets the default values.
 func NewWithProfilegroupItemRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *WithProfilegroupItemRequestBuilder {
 	m := &WithProfilegroupItemRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/profilegroup/{profilegroupid}{?additional*}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/profilegroup/{profilegroupid}{?additional*,revokeMemberships*}", pathParameters),
 	}
 	return m
 }
@@ -57,7 +65,7 @@ func NewWithProfilegroupItemRequestBuilder(rawUrl string, requestAdapter i2ae418
 	return NewWithProfilegroupItemRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Delete deletes the access profile group link identified by the id.
+// Delete deletes the access profile group link identified by the id. When 'revokeMemberships=true' is passed as query parameter, the group memberships obtained through the link are revoked as well. This is only allowed when the group's managers granted the link permission to revoke. Memberships obtained before KeyHub supported revocation are not revoked.
 // returns a ErrorReport error when the service returns a 4XX or 5XX status code
 func (m *WithProfilegroupItemRequestBuilder) Delete(ctx context.Context, requestConfiguration *WithProfilegroupItemRequestBuilderDeleteRequestConfiguration) error {
 	requestInfo, err := m.ToDeleteRequestInformation(ctx, requestConfiguration)
@@ -95,15 +103,18 @@ func (m *WithProfilegroupItemRequestBuilder) Get(ctx context.Context, requestCon
 	return res.(ie2969523f41a2fae7d38164656da4464a9222947e5ea7fbe5cbfbbf94304e5c1.ProfileAccessProfileGroupable), nil
 }
 
-// ToDeleteRequestInformation deletes the access profile group link identified by the id.
+// ToDeleteRequestInformation deletes the access profile group link identified by the id. When 'revokeMemberships=true' is passed as query parameter, the group memberships obtained through the link are revoked as well. This is only allowed when the group's managers granted the link permission to revoke. Memberships obtained before KeyHub supported revocation are not revoked.
 // returns a *RequestInformation when successful
 func (m *WithProfilegroupItemRequestBuilder) ToDeleteRequestInformation(ctx context.Context, requestConfiguration *WithProfilegroupItemRequestBuilderDeleteRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DELETE, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
 	if requestConfiguration != nil {
+		if requestConfiguration.QueryParameters != nil {
+			requestInfo.AddQueryParameters(*(requestConfiguration.QueryParameters))
+		}
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
 	return requestInfo, nil
 }
 
@@ -118,7 +129,7 @@ func (m *WithProfilegroupItemRequestBuilder) ToGetRequestInformation(ctx context
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
 	return requestInfo, nil
 }
 

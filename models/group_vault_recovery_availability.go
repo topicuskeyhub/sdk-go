@@ -9,10 +9,11 @@ const (
 	NONE_GROUPVAULTRECOVERYAVAILABILITY GroupVaultRecoveryAvailability = iota
 	RECOVERY_KEY_ONLY_GROUPVAULTRECOVERYAVAILABILITY
 	FULL_GROUPVAULTRECOVERYAVAILABILITY
+	PENDING_FULL_GROUPVAULTRECOVERYAVAILABILITY
 )
 
 func (i GroupVaultRecoveryAvailability) String() string {
-	return []string{"NONE", "RECOVERY_KEY_ONLY", "FULL"}[i]
+	return []string{"NONE", "RECOVERY_KEY_ONLY", "FULL", "PENDING_FULL"}[i]
 }
 
 func ParseGroupVaultRecoveryAvailability(v string) (any, error) {
@@ -24,6 +25,8 @@ func ParseGroupVaultRecoveryAvailability(v string) (any, error) {
 		result = RECOVERY_KEY_ONLY_GROUPVAULTRECOVERYAVAILABILITY
 	case "FULL":
 		result = FULL_GROUPVAULTRECOVERYAVAILABILITY
+	case "PENDING_FULL":
+		result = PENDING_FULL_GROUPVAULTRECOVERYAVAILABILITY
 	default:
 		return nil, nil
 	}

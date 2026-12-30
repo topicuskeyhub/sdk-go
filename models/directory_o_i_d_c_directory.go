@@ -9,6 +9,8 @@ import (
 
 type DirectoryOIDCDirectory struct {
 	DirectoryAccountDirectory
+	// The acrRequired property
+	acrRequired *bool
 	// The acrValues property
 	acrValues *string
 	// The attributes property
@@ -47,6 +49,12 @@ func NewDirectoryOIDCDirectory() *DirectoryOIDCDirectory {
 // returns a Parsable when successful
 func CreateDirectoryOIDCDirectoryFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) (i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, error) {
 	return NewDirectoryOIDCDirectory(), nil
+}
+
+// GetAcrRequired gets the acrRequired property value. The acrRequired property
+// returns a *bool when successful
+func (m *DirectoryOIDCDirectory) GetAcrRequired() *bool {
+	return m.acrRequired
 }
 
 // GetAcrValues gets the acrValues property value. The acrValues property
@@ -89,6 +97,16 @@ func (m *DirectoryOIDCDirectory) GetEnforces2fa() *bool {
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *DirectoryOIDCDirectory) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := m.DirectoryAccountDirectory.GetFieldDeserializers()
+	res["acrRequired"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetAcrRequired(val)
+		}
+		return nil
+	}
 	res["acrValues"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -245,6 +263,12 @@ func (m *DirectoryOIDCDirectory) Serialize(writer i878a80d2330e89d26896388a3f487
 		return err
 	}
 	{
+		err = writer.WriteBoolValue("acrRequired", m.GetAcrRequired())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err = writer.WriteStringValue("acrValues", m.GetAcrValues())
 		if err != nil {
 			return err
@@ -314,6 +338,11 @@ func (m *DirectoryOIDCDirectory) Serialize(writer i878a80d2330e89d26896388a3f487
 	return nil
 }
 
+// SetAcrRequired sets the acrRequired property value. The acrRequired property
+func (m *DirectoryOIDCDirectory) SetAcrRequired(value *bool) {
+	m.acrRequired = value
+}
+
 // SetAcrValues sets the acrValues property value. The acrValues property
 func (m *DirectoryOIDCDirectory) SetAcrValues(value *string) {
 	m.acrValues = value
@@ -372,6 +401,7 @@ func (m *DirectoryOIDCDirectory) SetVendorEscaped(value *DirectoryOIDCVendor) {
 type DirectoryOIDCDirectoryable interface {
 	DirectoryAccountDirectoryable
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetAcrRequired() *bool
 	GetAcrValues() *string
 	GetAttributes() []MiscAttributeCustomizationable
 	GetClientId() *string
@@ -383,6 +413,7 @@ type DirectoryOIDCDirectoryable interface {
 	GetLogoutUrl() *string
 	GetSendLoginHint() *bool
 	GetVendorEscaped() *DirectoryOIDCVendor
+	SetAcrRequired(value *bool)
 	SetAcrValues(value *string)
 	SetAttributes(value []MiscAttributeCustomizationable)
 	SetClientId(value *string)

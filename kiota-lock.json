@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "19B2AC02B25D732F3EA688F35A5DF719159FE6207802A9C865CAB9F18E557B7953261B5114578947F323DB950884C589677D07207FFB6EE36B21DB02465F5CE1",
+  "descriptionHash": "7A38B882B8B3F77E685819CFC6B753D0AD84E81AD7862409102D9BB0864AABDAC21CDD7750A66BE6E1C1E88215681CEA273093ABCC011DCB13857100C063187A",
   "descriptionLocation": "openapi.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "KeyHubClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "github.com/topicuskeyhub/sdk-go",

@@ -13,8 +13,6 @@ type VaultPasswordMetadata struct {
 	dictionary *bool
 	// The duplicate property
 	duplicate *bool
-	// The hash property
-	hash *string
 	// The length property
 	length *int32
 	// The lowerCount property
@@ -81,16 +79,6 @@ func (m *VaultPasswordMetadata) GetFieldDeserializers() map[string]func(i878a80d
 		}
 		return nil
 	}
-	res["hash"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetStringValue()
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetHash(val)
-		}
-		return nil
-	}
 	res["length"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetInt32Value()
 		if err != nil {
@@ -154,12 +142,6 @@ func (m *VaultPasswordMetadata) GetFieldDeserializers() map[string]func(i878a80d
 	return res
 }
 
-// GetHash gets the hash property value. The hash property
-// returns a *string when successful
-func (m *VaultPasswordMetadata) GetHash() *string {
-	return m.hash
-}
-
 // GetLength gets the length property value. The length property
 // returns a *int32 when successful
 func (m *VaultPasswordMetadata) GetLength() *int32 {
@@ -215,11 +197,6 @@ func (m *VaultPasswordMetadata) SetDuplicate(value *bool) {
 	m.duplicate = value
 }
 
-// SetHash sets the hash property value. The hash property
-func (m *VaultPasswordMetadata) SetHash(value *string) {
-	m.hash = value
-}
-
 // SetLength sets the length property value. The length property
 func (m *VaultPasswordMetadata) SetLength(value *int32) {
 	m.length = value
@@ -255,7 +232,6 @@ type VaultPasswordMetadataable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetDictionary() *bool
 	GetDuplicate() *bool
-	GetHash() *string
 	GetLength() *int32
 	GetLowerCount() *int32
 	GetNumberCount() *int32
@@ -264,7 +240,6 @@ type VaultPasswordMetadataable interface {
 	GetUpperCount() *int32
 	SetDictionary(value *bool)
 	SetDuplicate(value *bool)
-	SetHash(value *string)
 	SetLength(value *int32)
 	SetLowerCount(value *int32)
 	SetNumberCount(value *int32)

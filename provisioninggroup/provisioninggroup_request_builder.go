@@ -43,7 +43,7 @@ type ProvisioninggroupRequestBuilderGetQueryParameters struct {
 	Id []int64 "uriparametername:\"id\""
 	// Only return records that have been modified since the given instant.
 	ModifiedSince []i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time "uriparametername:\"modifiedSince\""
-	// Filter provisioning groups on organizational units of the group on system, specified by id.
+	// Filter provisioning groups on the organizational unit of their group, specified by id. This parameter is automatically set and primarily used for security permission enforcement.
 	OrganizationalUnitForEnforcement []int64 "uriparametername:\"organizationalUnitForEnforcement\""
 	// Filter records on a complex CQL query.
 	Q []string "uriparametername:\"q\""
@@ -141,7 +141,7 @@ func (m *ProvisioninggroupRequestBuilder) ToGetRequestInformation(ctx context.Co
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
 	return requestInfo, nil
 }
 

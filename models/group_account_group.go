@@ -10,6 +10,8 @@ import (
 
 type GroupAccountGroup struct {
 	GroupGroupPrimer
+	// The accessProfile property
+	accessProfile ProfileAccessProfilePrimerable
 	// The additionalObjects property
 	additionalObjects GroupAccountGroup_additionalObjectsable
 	// The endDate property
@@ -20,6 +22,10 @@ type GroupAccountGroup struct {
 	lastUsed *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly
 	// The provisioningEndTime property
 	provisioningEndTime *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	// The revocationPendingReason property
+	revocationPendingReason *GroupGroupAccountRevocationPendingReason
+	// Since when the revocation of this membership by an access profile is pending, because it could not be carried out yet.
+	revocationPendingSince *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// The rights property
 	rights *GroupGroupRights
 	// The visibleForProvisioning property
@@ -42,6 +48,12 @@ func CreateGroupAccountGroupFromDiscriminatorValue(parseNode i878a80d2330e89d268
 	return NewGroupAccountGroup(), nil
 }
 
+// GetAccessProfile gets the accessProfile property value. The accessProfile property
+// returns a ProfileAccessProfilePrimerable when successful
+func (m *GroupAccountGroup) GetAccessProfile() ProfileAccessProfilePrimerable {
+	return m.accessProfile
+}
+
 // GetAdditionalObjects gets the additionalObjects property value. The additionalObjects property
 // returns a GroupAccountGroup_additionalObjectsable when successful
 func (m *GroupAccountGroup) GetAdditionalObjects() GroupAccountGroup_additionalObjectsable {
@@ -58,6 +70,16 @@ func (m *GroupAccountGroup) GetEndDate() *i878a80d2330e89d26896388a3f487eef27b0a
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *GroupAccountGroup) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := m.GroupGroupPrimer.GetFieldDeserializers()
+	res["accessProfile"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateProfileAccessProfilePrimerFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetAccessProfile(val.(ProfileAccessProfilePrimerable))
+		}
+		return nil
+	}
 	res["additionalObjects"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetObjectValue(CreateGroupAccountGroup_additionalObjectsFromDiscriminatorValue)
 		if err != nil {
@@ -108,6 +130,26 @@ func (m *GroupAccountGroup) GetFieldDeserializers() map[string]func(i878a80d2330
 		}
 		return nil
 	}
+	res["revocationPendingReason"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseGroupGroupAccountRevocationPendingReason)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetRevocationPendingReason(val.(*GroupGroupAccountRevocationPendingReason))
+		}
+		return nil
+	}
+	res["revocationPendingSince"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetTimeValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetRevocationPendingSince(val)
+		}
+		return nil
+	}
 	res["rights"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetEnumValue(ParseGroupGroupRights)
 		if err != nil {
@@ -149,6 +191,18 @@ func (m *GroupAccountGroup) GetProvisioningEndTime() *i336074805fc853987abe6f7fe
 	return m.provisioningEndTime
 }
 
+// GetRevocationPendingReason gets the revocationPendingReason property value. The revocationPendingReason property
+// returns a *GroupGroupAccountRevocationPendingReason when successful
+func (m *GroupAccountGroup) GetRevocationPendingReason() *GroupGroupAccountRevocationPendingReason {
+	return m.revocationPendingReason
+}
+
+// GetRevocationPendingSince gets the revocationPendingSince property value. Since when the revocation of this membership by an access profile is pending, because it could not be carried out yet.
+// returns a *Time when successful
+func (m *GroupAccountGroup) GetRevocationPendingSince() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
+	return m.revocationPendingSince
+}
+
 // GetRights gets the rights property value. The rights property
 // returns a *GroupGroupRights when successful
 func (m *GroupAccountGroup) GetRights() *GroupGroupRights {
@@ -168,6 +222,12 @@ func (m *GroupAccountGroup) Serialize(writer i878a80d2330e89d26896388a3f487eef27
 		return err
 	}
 	{
+		err = writer.WriteObjectValue("accessProfile", m.GetAccessProfile())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err = writer.WriteObjectValue("additionalObjects", m.GetAdditionalObjects())
 		if err != nil {
 			return err
@@ -185,6 +245,13 @@ func (m *GroupAccountGroup) Serialize(writer i878a80d2330e89d26896388a3f487eef27
 			return err
 		}
 	}
+	if m.GetRevocationPendingReason() != nil {
+		cast := (*m.GetRevocationPendingReason()).String()
+		err = writer.WriteStringValue("revocationPendingReason", &cast)
+		if err != nil {
+			return err
+		}
+	}
 	if m.GetRights() != nil {
 		cast := (*m.GetRights()).String()
 		err = writer.WriteStringValue("rights", &cast)
@@ -193,6 +260,11 @@ func (m *GroupAccountGroup) Serialize(writer i878a80d2330e89d26896388a3f487eef27
 		}
 	}
 	return nil
+}
+
+// SetAccessProfile sets the accessProfile property value. The accessProfile property
+func (m *GroupAccountGroup) SetAccessProfile(value ProfileAccessProfilePrimerable) {
+	m.accessProfile = value
 }
 
 // SetAdditionalObjects sets the additionalObjects property value. The additionalObjects property
@@ -220,6 +292,16 @@ func (m *GroupAccountGroup) SetProvisioningEndTime(value *i336074805fc853987abe6
 	m.provisioningEndTime = value
 }
 
+// SetRevocationPendingReason sets the revocationPendingReason property value. The revocationPendingReason property
+func (m *GroupAccountGroup) SetRevocationPendingReason(value *GroupGroupAccountRevocationPendingReason) {
+	m.revocationPendingReason = value
+}
+
+// SetRevocationPendingSince sets the revocationPendingSince property value. Since when the revocation of this membership by an access profile is pending, because it could not be carried out yet.
+func (m *GroupAccountGroup) SetRevocationPendingSince(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
+	m.revocationPendingSince = value
+}
+
 // SetRights sets the rights property value. The rights property
 func (m *GroupAccountGroup) SetRights(value *GroupGroupRights) {
 	m.rights = value
@@ -233,18 +315,24 @@ func (m *GroupAccountGroup) SetVisibleForProvisioning(value *bool) {
 type GroupAccountGroupable interface {
 	GroupGroupPrimerable
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetAccessProfile() ProfileAccessProfilePrimerable
 	GetAdditionalObjects() GroupAccountGroup_additionalObjectsable
 	GetEndDate() *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly
 	GetFolder() GroupGroupFolderable
 	GetLastUsed() *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly
 	GetProvisioningEndTime() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	GetRevocationPendingReason() *GroupGroupAccountRevocationPendingReason
+	GetRevocationPendingSince() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetRights() *GroupGroupRights
 	GetVisibleForProvisioning() *bool
+	SetAccessProfile(value ProfileAccessProfilePrimerable)
 	SetAdditionalObjects(value GroupAccountGroup_additionalObjectsable)
 	SetEndDate(value *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly)
 	SetFolder(value GroupGroupFolderable)
 	SetLastUsed(value *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly)
 	SetProvisioningEndTime(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
+	SetRevocationPendingReason(value *GroupGroupAccountRevocationPendingReason)
+	SetRevocationPendingSince(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetRights(value *GroupGroupRights)
 	SetVisibleForProvisioning(value *bool)
 }

@@ -65,6 +65,8 @@ type ItemLifecycleeventRequestBuilderGetQueryParameters struct {
 	Status []string "uriparametername:\"status\""
 	// Only return lifecycle events with the given status(es).
 	StatusAsProfileAccessProfileLifecycleEventStatus []ie2969523f41a2fae7d38164656da4464a9222947e5ea7fbe5cbfbbf94304e5c1.ProfileAccessProfileLifecycleEventStatus "uriparametername:\"status\""
+	// Filter lifecycle events scheduled by the end of the given ITSM workflows, specified by id. This parameter supports composition with all parameters from the ITSM workflow resource.
+	TriggeringWorkflow []int64 "uriparametername:\"triggeringWorkflow\""
 }
 
 // ItemLifecycleeventRequestBuilderGetRequestConfiguration configuration for the request such as headers, query parameters, and middleware options.
@@ -105,7 +107,7 @@ func (m *ItemLifecycleeventRequestBuilder) ByLifecycleeventidInt64(lifecycleeven
 // NewItemLifecycleeventRequestBuilderInternal instantiates a new ItemLifecycleeventRequestBuilder and sets the default values.
 func NewItemLifecycleeventRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *ItemLifecycleeventRequestBuilder {
 	m := &ItemLifecycleeventRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/account/{accountid}/lifecycleevent{?accessProfile*,accessProfileOwnedBy*,account*,action*,additional*,anchor*,any*,createdAfter*,createdBefore*,dueOnOrBefore*,exclude*,hasFutureAnchor*,id*,modifiedSince*,organizationalUnit*,q*,sort*,status*}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/account/{accountid}/lifecycleevent{?accessProfile*,accessProfileOwnedBy*,account*,action*,additional*,anchor*,any*,createdAfter*,createdBefore*,dueOnOrBefore*,exclude*,hasFutureAnchor*,id*,modifiedSince*,organizationalUnit*,q*,sort*,status*,triggeringWorkflow*}", pathParameters),
 	}
 	return m
 }
@@ -149,7 +151,7 @@ func (m *ItemLifecycleeventRequestBuilder) ToGetRequestInformation(ctx context.C
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
 	return requestInfo, nil
 }
 

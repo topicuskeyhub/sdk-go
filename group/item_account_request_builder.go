@@ -20,6 +20,8 @@ type ItemAccountRequestBuilder struct {
 
 // ItemAccountRequestBuilderGetQueryParameters queries over all members of a group. The various query parameters can be used to filter the response.
 type ItemAccountRequestBuilderGetQueryParameters struct {
+	// Filter group memberships on the access profile group link that obtained them, specified by id. This parameter supports composition with all parameters from the access profile group resource.
+	AccessProfileGroup []int64 "uriparametername:\"accessProfileGroup\""
 	// Filter group memberships on the given accounts, specified by id. This parameter supports composition with all parameters from the account resource.
 	Account []int64 "uriparametername:\"account\""
 	// Request additional information to be returned for every record.
@@ -53,6 +55,8 @@ type ItemAccountRequestBuilderGetQueryParameters struct {
 	OrganizationalUnit []int64 "uriparametername:\"organizationalUnit\""
 	// Filter records on a complex CQL query.
 	Q []string "uriparametername:\"q\""
+	// Only return group memberships whose revocation by an access profile is or is not pending.
+	RevocationPending []bool "uriparametername:\"revocationPending\""
 	// Filter group memberships on the given rights.
 	// Deprecated: This property is deprecated, use RightsAsGroupGroupRights instead
 	Rights []string "uriparametername:\"rights\""
@@ -123,7 +127,7 @@ func (m *ItemAccountRequestBuilder) ByAccountidInt64(accountid int64) *ItemAccou
 // NewItemAccountRequestBuilderInternal instantiates a new ItemAccountRequestBuilder and sets the default values.
 func NewItemAccountRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *ItemAccountRequestBuilder {
 	m := &ItemAccountRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/group/{groupid}/account{?account*,additional*,any*,applicableForActivation*,createdAfter*,createdBefore*,exclude*,expiredAt*,group*,groupNameContains*,id*,modifiedSince*,nested*,organizationalUnit*,q*,rights*,signature*,sort*,vaultAccess*}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/group/{groupid}/account{?accessProfileGroup*,account*,additional*,any*,applicableForActivation*,createdAfter*,createdBefore*,exclude*,expiredAt*,group*,groupNameContains*,id*,modifiedSince*,nested*,organizationalUnit*,q*,revocationPending*,rights*,signature*,sort*,vaultAccess*}", pathParameters),
 	}
 	return m
 }
@@ -188,7 +192,7 @@ func (m *ItemAccountRequestBuilder) ToGetRequestInformation(ctx context.Context,
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
 	return requestInfo, nil
 }
 
@@ -203,8 +207,8 @@ func (m *ItemAccountRequestBuilder) ToPostRequestInformation(ctx context.Context
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
-	err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/vnd.topicus.keyhub+json;version=89", body)
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
+	err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/vnd.topicus.keyhub+json;version=90", body)
 	if err != nil {
 		return nil, err
 	}

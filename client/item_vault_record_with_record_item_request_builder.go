@@ -23,7 +23,7 @@ type ItemVaultRecordWithRecordItemRequestBuilderDeleteRequestConfiguration struc
 	Options []i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestOption
 }
 
-// ItemVaultRecordWithRecordItemRequestBuilderGetQueryParameters returns the vault record identified by the id. When the 'secret' additonal object is requested, the 'topicus-Vault-session' header must be specified.
+// ItemVaultRecordWithRecordItemRequestBuilderGetQueryParameters returns the vault record identified by the id. When the 'secret' or 'passwordMetadata' additional object is requested, the 'topicus-Vault-session' header must be specified and the session must have the HIGH security level.
 type ItemVaultRecordWithRecordItemRequestBuilderGetQueryParameters struct {
 	// Request additional information to be returned for every record.
 	// Deprecated: This property is deprecated, use AdditionalAsGetAdditionalQueryParameterType instead
@@ -93,7 +93,7 @@ func (m *ItemVaultRecordWithRecordItemRequestBuilder) Delete(ctx context.Context
 	return nil
 }
 
-// Get returns the vault record identified by the id. When the 'secret' additonal object is requested, the 'topicus-Vault-session' header must be specified.
+// Get returns the vault record identified by the id. When the 'secret' or 'passwordMetadata' additional object is requested, the 'topicus-Vault-session' header must be specified and the session must have the HIGH security level.
 // returns a VaultVaultRecordable when successful
 // returns a ErrorReport error when the service returns a 4XX or 5XX status code
 func (m *ItemVaultRecordWithRecordItemRequestBuilder) Get(ctx context.Context, requestConfiguration *ItemVaultRecordWithRecordItemRequestBuilderGetRequestConfiguration) (ie2969523f41a2fae7d38164656da4464a9222947e5ea7fbe5cbfbbf94304e5c1.VaultVaultRecordable, error) {
@@ -161,11 +161,11 @@ func (m *ItemVaultRecordWithRecordItemRequestBuilder) ToDeleteRequestInformation
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
 	return requestInfo, nil
 }
 
-// ToGetRequestInformation returns the vault record identified by the id. When the 'secret' additonal object is requested, the 'topicus-Vault-session' header must be specified.
+// ToGetRequestInformation returns the vault record identified by the id. When the 'secret' or 'passwordMetadata' additional object is requested, the 'topicus-Vault-session' header must be specified and the session must have the HIGH security level.
 // returns a *RequestInformation when successful
 func (m *ItemVaultRecordWithRecordItemRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *ItemVaultRecordWithRecordItemRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
@@ -176,7 +176,7 @@ func (m *ItemVaultRecordWithRecordItemRequestBuilder) ToGetRequestInformation(ct
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
 	return requestInfo, nil
 }
 
@@ -191,8 +191,8 @@ func (m *ItemVaultRecordWithRecordItemRequestBuilder) ToPutRequestInformation(ct
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
-	err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/vnd.topicus.keyhub+json;version=89", body)
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
+	err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/vnd.topicus.keyhub+json;version=90", body)
 	if err != nil {
 		return nil, err
 	}

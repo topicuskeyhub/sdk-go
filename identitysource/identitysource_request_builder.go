@@ -35,6 +35,8 @@ type IdentitysourceRequestBuilderGetQueryParameters struct {
 	Exclude []int64 "uriparametername:\"exclude\""
 	// Filter identity sources on having a mapping for the given attribute, specified by id. This parameter supports composition with all parameters from the attribute definition resource.
 	HasMappingForAttribute []int64 "uriparametername:\"hasMappingForAttribute\""
+	// Filter identity sources on having a mapping for the given employment attribute, specified by id. This parameter supports composition with all parameters from the employment attribute definition resource.
+	HasMappingForEmploymentAttribute []int64 "uriparametername:\"hasMappingForEmploymentAttribute\""
 	// Filter the results on the given ids.
 	Id []int64 "uriparametername:\"id\""
 	// Filter identity sources on using the given attribute as identifier for accounts, specified by id. This parameter supports composition with all parameters from the attribute definition resource.
@@ -110,7 +112,7 @@ func (m *IdentitysourceRequestBuilder) ByIdentitysourceIdInt64(identitysourceId 
 // NewIdentitysourceRequestBuilderInternal instantiates a new IdentitysourceRequestBuilder and sets the default values.
 func NewIdentitysourceRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *IdentitysourceRequestBuilder {
 	m := &IdentitysourceRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/identitysource{?additional*,any*,client*,createdAfter*,createdBefore*,exclude*,hasMappingForAttribute*,id*,identifier*,modifiedSince*,name*,nameContains*,q*,sort*,uuid*}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/identitysource{?additional*,any*,client*,createdAfter*,createdBefore*,exclude*,hasMappingForAttribute*,hasMappingForEmploymentAttribute*,id*,identifier*,modifiedSince*,name*,nameContains*,q*,sort*,uuid*}", pathParameters),
 	}
 	return m
 }
@@ -175,7 +177,7 @@ func (m *IdentitysourceRequestBuilder) ToGetRequestInformation(ctx context.Conte
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
 	return requestInfo, nil
 }
 
@@ -190,8 +192,8 @@ func (m *IdentitysourceRequestBuilder) ToPostRequestInformation(ctx context.Cont
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
-	err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/vnd.topicus.keyhub+json;version=89", body)
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
+	err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/vnd.topicus.keyhub+json;version=90", body)
 	if err != nil {
 		return nil, err
 	}

@@ -19,10 +19,16 @@ type IdentityAccountAttributeRule struct {
 	attribute IdentityAccountAttributeDefinitionable
 	// The defaultValue property
 	defaultValue *string
+	// The employmentAttribute property
+	employmentAttribute IdentityEmploymentAttributeDefinitionPrimerable
+	// The employmentField property
+	employmentField *IdentityEmploymentField
 	// The exclusive property
 	exclusive *bool
 	// The priorityDirectory property
 	priorityDirectory *int32
+	// The priorityEmployment property
+	priorityEmployment *int32
 	// The priorityExternalSource property
 	priorityExternalSource *int32
 	// The priorityFormula property
@@ -79,6 +85,18 @@ func (m *IdentityAccountAttributeRule) GetAttribute() IdentityAccountAttributeDe
 // returns a *string when successful
 func (m *IdentityAccountAttributeRule) GetDefaultValue() *string {
 	return m.defaultValue
+}
+
+// GetEmploymentAttribute gets the employmentAttribute property value. The employmentAttribute property
+// returns a IdentityEmploymentAttributeDefinitionPrimerable when successful
+func (m *IdentityAccountAttributeRule) GetEmploymentAttribute() IdentityEmploymentAttributeDefinitionPrimerable {
+	return m.employmentAttribute
+}
+
+// GetEmploymentField gets the employmentField property value. The employmentField property
+// returns a *IdentityEmploymentField when successful
+func (m *IdentityAccountAttributeRule) GetEmploymentField() *IdentityEmploymentField {
+	return m.employmentField
 }
 
 // GetExclusive gets the exclusive property value. The exclusive property
@@ -141,6 +159,26 @@ func (m *IdentityAccountAttributeRule) GetFieldDeserializers() map[string]func(i
 		}
 		return nil
 	}
+	res["employmentAttribute"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateIdentityEmploymentAttributeDefinitionPrimerFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetEmploymentAttribute(val.(IdentityEmploymentAttributeDefinitionPrimerable))
+		}
+		return nil
+	}
+	res["employmentField"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseIdentityEmploymentField)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetEmploymentField(val.(*IdentityEmploymentField))
+		}
+		return nil
+	}
 	res["exclusive"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetBoolValue()
 		if err != nil {
@@ -158,6 +196,16 @@ func (m *IdentityAccountAttributeRule) GetFieldDeserializers() map[string]func(i
 		}
 		if val != nil {
 			m.SetPriorityDirectory(val)
+		}
+		return nil
+	}
+	res["priorityEmployment"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetInt32Value()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPriorityEmployment(val)
 		}
 		return nil
 	}
@@ -218,6 +266,12 @@ func (m *IdentityAccountAttributeRule) GetFieldDeserializers() map[string]func(i
 // returns a *int32 when successful
 func (m *IdentityAccountAttributeRule) GetPriorityDirectory() *int32 {
 	return m.priorityDirectory
+}
+
+// GetPriorityEmployment gets the priorityEmployment property value. The priorityEmployment property
+// returns a *int32 when successful
+func (m *IdentityAccountAttributeRule) GetPriorityEmployment() *int32 {
+	return m.priorityEmployment
 }
 
 // GetPriorityExternalSource gets the priorityExternalSource property value. The priorityExternalSource property
@@ -287,6 +341,19 @@ func (m *IdentityAccountAttributeRule) Serialize(writer i878a80d2330e89d26896388
 		}
 	}
 	{
+		err = writer.WriteObjectValue("employmentAttribute", m.GetEmploymentAttribute())
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetEmploymentField() != nil {
+		cast := (*m.GetEmploymentField()).String()
+		err = writer.WriteStringValue("employmentField", &cast)
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err = writer.WriteBoolValue("exclusive", m.GetExclusive())
 		if err != nil {
 			return err
@@ -294,6 +361,12 @@ func (m *IdentityAccountAttributeRule) Serialize(writer i878a80d2330e89d26896388
 	}
 	{
 		err = writer.WriteInt32Value("priorityDirectory", m.GetPriorityDirectory())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err = writer.WriteInt32Value("priorityEmployment", m.GetPriorityEmployment())
 		if err != nil {
 			return err
 		}
@@ -356,6 +429,16 @@ func (m *IdentityAccountAttributeRule) SetDefaultValue(value *string) {
 	m.defaultValue = value
 }
 
+// SetEmploymentAttribute sets the employmentAttribute property value. The employmentAttribute property
+func (m *IdentityAccountAttributeRule) SetEmploymentAttribute(value IdentityEmploymentAttributeDefinitionPrimerable) {
+	m.employmentAttribute = value
+}
+
+// SetEmploymentField sets the employmentField property value. The employmentField property
+func (m *IdentityAccountAttributeRule) SetEmploymentField(value *IdentityEmploymentField) {
+	m.employmentField = value
+}
+
 // SetExclusive sets the exclusive property value. The exclusive property
 func (m *IdentityAccountAttributeRule) SetExclusive(value *bool) {
 	m.exclusive = value
@@ -364,6 +447,11 @@ func (m *IdentityAccountAttributeRule) SetExclusive(value *bool) {
 // SetPriorityDirectory sets the priorityDirectory property value. The priorityDirectory property
 func (m *IdentityAccountAttributeRule) SetPriorityDirectory(value *int32) {
 	m.priorityDirectory = value
+}
+
+// SetPriorityEmployment sets the priorityEmployment property value. The priorityEmployment property
+func (m *IdentityAccountAttributeRule) SetPriorityEmployment(value *int32) {
+	m.priorityEmployment = value
 }
 
 // SetPriorityExternalSource sets the priorityExternalSource property value. The priorityExternalSource property
@@ -399,8 +487,11 @@ type IdentityAccountAttributeRuleable interface {
 	GetAllowSelfService() *bool
 	GetAttribute() IdentityAccountAttributeDefinitionable
 	GetDefaultValue() *string
+	GetEmploymentAttribute() IdentityEmploymentAttributeDefinitionPrimerable
+	GetEmploymentField() *IdentityEmploymentField
 	GetExclusive() *bool
 	GetPriorityDirectory() *int32
+	GetPriorityEmployment() *int32
 	GetPriorityExternalSource() *int32
 	GetPriorityFormula() *int32
 	GetPrioritySCIM() *int32
@@ -411,8 +502,11 @@ type IdentityAccountAttributeRuleable interface {
 	SetAllowSelfService(value *bool)
 	SetAttribute(value IdentityAccountAttributeDefinitionable)
 	SetDefaultValue(value *string)
+	SetEmploymentAttribute(value IdentityEmploymentAttributeDefinitionPrimerable)
+	SetEmploymentField(value *IdentityEmploymentField)
 	SetExclusive(value *bool)
 	SetPriorityDirectory(value *int32)
+	SetPriorityEmployment(value *int32)
 	SetPriorityExternalSource(value *int32)
 	SetPriorityFormula(value *int32)
 	SetPrioritySCIM(value *int32)

@@ -13,6 +13,8 @@ type ProfileAccessProfileItsmLifecycleAction struct {
 	briefDescriptionTemplate *string
 	// The maxAge property
 	maxAge ProfileAccessProfileItsmLifecycleAction_maxAgeable
+	// The onLeave property
+	onLeave *ItsmItsmWorkflowOnLeave
 	// The parameters property
 	parameters []MiscAttributeCustomizationable
 	// The requestTemplate property
@@ -67,6 +69,16 @@ func (m *ProfileAccessProfileItsmLifecycleAction) GetFieldDeserializers() map[st
 		}
 		return nil
 	}
+	res["onLeave"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseItsmItsmWorkflowOnLeave)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetOnLeave(val.(*ItsmItsmWorkflowOnLeave))
+		}
+		return nil
+	}
 	res["parameters"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetCollectionOfObjectValues(CreateMiscAttributeCustomizationFromDiscriminatorValue)
 		if err != nil {
@@ -112,6 +124,12 @@ func (m *ProfileAccessProfileItsmLifecycleAction) GetMaxAge() ProfileAccessProfi
 	return m.maxAge
 }
 
+// GetOnLeave gets the onLeave property value. The onLeave property
+// returns a *ItsmItsmWorkflowOnLeave when successful
+func (m *ProfileAccessProfileItsmLifecycleAction) GetOnLeave() *ItsmItsmWorkflowOnLeave {
+	return m.onLeave
+}
+
 // GetParameters gets the parameters property value. The parameters property
 // returns a []MiscAttributeCustomizationable when successful
 func (m *ProfileAccessProfileItsmLifecycleAction) GetParameters() []MiscAttributeCustomizationable {
@@ -144,6 +162,13 @@ func (m *ProfileAccessProfileItsmLifecycleAction) Serialize(writer i878a80d2330e
 	}
 	{
 		err = writer.WriteObjectValue("maxAge", m.GetMaxAge())
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetOnLeave() != nil {
+		cast := (*m.GetOnLeave()).String()
+		err = writer.WriteStringValue("onLeave", &cast)
 		if err != nil {
 			return err
 		}
@@ -185,6 +210,11 @@ func (m *ProfileAccessProfileItsmLifecycleAction) SetMaxAge(value ProfileAccessP
 	m.maxAge = value
 }
 
+// SetOnLeave sets the onLeave property value. The onLeave property
+func (m *ProfileAccessProfileItsmLifecycleAction) SetOnLeave(value *ItsmItsmWorkflowOnLeave) {
+	m.onLeave = value
+}
+
 // SetParameters sets the parameters property value. The parameters property
 func (m *ProfileAccessProfileItsmLifecycleAction) SetParameters(value []MiscAttributeCustomizationable) {
 	m.parameters = value
@@ -205,11 +235,13 @@ type ProfileAccessProfileItsmLifecycleActionable interface {
 	ProfileAccessProfileLifecycleActionable
 	GetBriefDescriptionTemplate() *string
 	GetMaxAge() ProfileAccessProfileItsmLifecycleAction_maxAgeable
+	GetOnLeave() *ItsmItsmWorkflowOnLeave
 	GetParameters() []MiscAttributeCustomizationable
 	GetRequestTemplate() *string
 	GetWorkflowType() ItsmItsmWorkflowTypePrimerable
 	SetBriefDescriptionTemplate(value *string)
 	SetMaxAge(value ProfileAccessProfileItsmLifecycleAction_maxAgeable)
+	SetOnLeave(value *ItsmItsmWorkflowOnLeave)
 	SetParameters(value []MiscAttributeCustomizationable)
 	SetRequestTemplate(value *string)
 	SetWorkflowType(value ItsmItsmWorkflowTypePrimerable)

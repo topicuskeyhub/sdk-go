@@ -12,6 +12,8 @@ type ProfileAccessProfileGroup_additionalObjects struct {
 	additionalData map[string]any
 	// The audit property
 	audit AuditInfoable
+	// The pendingRevocations property
+	pendingRevocations NonLinkableWrapperable
 }
 
 // NewProfileAccessProfileGroup_additionalObjects instantiates a new ProfileAccessProfileGroup_additionalObjects and sets the default values.
@@ -53,13 +55,35 @@ func (m *ProfileAccessProfileGroup_additionalObjects) GetFieldDeserializers() ma
 		}
 		return nil
 	}
+	res["pendingRevocations"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateNonLinkableWrapperFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetPendingRevocations(val.(NonLinkableWrapperable))
+		}
+		return nil
+	}
 	return res
+}
+
+// GetPendingRevocations gets the pendingRevocations property value. The pendingRevocations property
+// returns a NonLinkableWrapperable when successful
+func (m *ProfileAccessProfileGroup_additionalObjects) GetPendingRevocations() NonLinkableWrapperable {
+	return m.pendingRevocations
 }
 
 // Serialize serializes information the current object
 func (m *ProfileAccessProfileGroup_additionalObjects) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
 		err := writer.WriteObjectValue("audit", m.GetAudit())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("pendingRevocations", m.GetPendingRevocations())
 		if err != nil {
 			return err
 		}
@@ -83,9 +107,16 @@ func (m *ProfileAccessProfileGroup_additionalObjects) SetAudit(value AuditInfoab
 	m.audit = value
 }
 
+// SetPendingRevocations sets the pendingRevocations property value. The pendingRevocations property
+func (m *ProfileAccessProfileGroup_additionalObjects) SetPendingRevocations(value NonLinkableWrapperable) {
+	m.pendingRevocations = value
+}
+
 type ProfileAccessProfileGroup_additionalObjectsable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetAudit() AuditInfoable
+	GetPendingRevocations() NonLinkableWrapperable
 	SetAudit(value AuditInfoable)
+	SetPendingRevocations(value NonLinkableWrapperable)
 }

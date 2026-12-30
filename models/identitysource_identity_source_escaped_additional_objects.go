@@ -12,6 +12,8 @@ type IdentitysourceIdentitySource_additionalObjects struct {
 	additionalData map[string]any
 	// The audit property
 	audit AuditInfoable
+	// The missingAccountCount property
+	missingAccountCount ItemCountable
 }
 
 // NewIdentitysourceIdentitySource_additionalObjects instantiates a new IdentitysourceIdentitySource_additionalObjects and sets the default values.
@@ -53,13 +55,35 @@ func (m *IdentitysourceIdentitySource_additionalObjects) GetFieldDeserializers()
 		}
 		return nil
 	}
+	res["missingAccountCount"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateItemCountFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetMissingAccountCount(val.(ItemCountable))
+		}
+		return nil
+	}
 	return res
+}
+
+// GetMissingAccountCount gets the missingAccountCount property value. The missingAccountCount property
+// returns a ItemCountable when successful
+func (m *IdentitysourceIdentitySource_additionalObjects) GetMissingAccountCount() ItemCountable {
+	return m.missingAccountCount
 }
 
 // Serialize serializes information the current object
 func (m *IdentitysourceIdentitySource_additionalObjects) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
 	{
 		err := writer.WriteObjectValue("audit", m.GetAudit())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("missingAccountCount", m.GetMissingAccountCount())
 		if err != nil {
 			return err
 		}
@@ -83,9 +107,16 @@ func (m *IdentitysourceIdentitySource_additionalObjects) SetAudit(value AuditInf
 	m.audit = value
 }
 
+// SetMissingAccountCount sets the missingAccountCount property value. The missingAccountCount property
+func (m *IdentitysourceIdentitySource_additionalObjects) SetMissingAccountCount(value ItemCountable) {
+	m.missingAccountCount = value
+}
+
 type IdentitysourceIdentitySource_additionalObjectsable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetAudit() AuditInfoable
+	GetMissingAccountCount() ItemCountable
 	SetAudit(value AuditInfoable)
+	SetMissingAccountCount(value ItemCountable)
 }

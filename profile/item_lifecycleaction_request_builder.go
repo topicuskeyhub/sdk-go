@@ -36,6 +36,8 @@ type ItemLifecycleactionRequestBuilderGetQueryParameters struct {
 	CreatedBefore []i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time "uriparametername:\"createdBefore\""
 	// Filter the results to exclude the given ids.
 	Exclude []int64 "uriparametername:\"exclude\""
+	// Filter lifecycle actions that follow the workflows of the given lifecycle actions, specified by id. This parameter supports composition with all parameters from the lifecycle action resource.
+	FollowsAction []int64 "uriparametername:\"followsAction\""
 	// Filter the results on the given ids.
 	Id []int64 "uriparametername:\"id\""
 	// Filter ITSM lifecycle actions on the ITSM system they start workflows in, specified by id. This parameter supports composition with all parameters from the ITSM system resource.
@@ -46,10 +48,17 @@ type ItemLifecycleactionRequestBuilderGetQueryParameters struct {
 	ModifiedSince []i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time "uriparametername:\"modifiedSince\""
 	// Filter lifecycle actions on (part of) the name.
 	NameContains []string "uriparametername:\"nameContains\""
+	// Filter lifecycle actions on the organizational unit of the group that owns their access profile, specified by id. This parameter supports composition with all parameters from the organizational unit resource.
+	OrganizationalUnit []int64 "uriparametername:\"organizationalUnit\""
 	// Filter records on a complex CQL query.
 	Q []string "uriparametername:\"q\""
 	// Sort the items. Use 'asc-<name>' for ascending and 'desc-<name>' for descending order.
 	Sort []string "uriparametername:\"sort\""
+	// Only return lifecycle actions with the given trigger(s).
+	// Deprecated: This property is deprecated, use TriggerAsProfileAccessProfileLifecycleTrigger instead
+	Trigger []string "uriparametername:\"trigger\""
+	// Only return lifecycle actions with the given trigger(s).
+	TriggerAsProfileAccessProfileLifecycleTrigger []ie2969523f41a2fae7d38164656da4464a9222947e5ea7fbe5cbfbbf94304e5c1.ProfileAccessProfileLifecycleTrigger "uriparametername:\"trigger\""
 }
 
 // ItemLifecycleactionRequestBuilderGetRequestConfiguration configuration for the request such as headers, query parameters, and middleware options.
@@ -109,7 +118,7 @@ func (m *ItemLifecycleactionRequestBuilder) ByLifecycleactionidInt64(lifecycleac
 // NewItemLifecycleactionRequestBuilderInternal instantiates a new ItemLifecycleactionRequestBuilder and sets the default values.
 func NewItemLifecycleactionRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *ItemLifecycleactionRequestBuilder {
 	m := &ItemLifecycleactionRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/profile/{accessprofile%2Did}/lifecycleaction{?accessProfile*,accessProfileOwnedBy*,additional*,any*,createdAfter*,createdBefore*,exclude*,id*,itsmSystem*,itsmWorkflowType*,modifiedSince*,nameContains*,q*,sort*}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/profile/{accessprofile%2Did}/lifecycleaction{?accessProfile*,accessProfileOwnedBy*,additional*,any*,createdAfter*,createdBefore*,exclude*,followsAction*,id*,itsmSystem*,itsmWorkflowType*,modifiedSince*,nameContains*,organizationalUnit*,q*,sort*,trigger*}", pathParameters),
 	}
 	return m
 }
@@ -174,7 +183,7 @@ func (m *ItemLifecycleactionRequestBuilder) ToGetRequestInformation(ctx context.
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
 	return requestInfo, nil
 }
 
@@ -189,8 +198,8 @@ func (m *ItemLifecycleactionRequestBuilder) ToPostRequestInformation(ctx context
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
-	err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/vnd.topicus.keyhub+json;version=89", body)
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
+	err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/vnd.topicus.keyhub+json;version=90", body)
 	if err != nil {
 		return nil, err
 	}

@@ -37,7 +37,7 @@ func NewItemAttributevalueSelfserviceRequestBuilder(rawUrl string, requestAdapte
 	return NewItemAttributevalueSelfserviceRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Post manually set an account attribute value as selfservice. A null value will clear the override.
+// Post manually set an account attribute value as selfservice. Only allowed on the caller's own account, other accounts are refused with a 403. A null value will clear the self-service value.
 // returns a ErrorReport error when the service returns a 4XX or 5XX status code
 func (m *ItemAttributevalueSelfserviceRequestBuilder) Post(ctx context.Context, body ie2969523f41a2fae7d38164656da4464a9222947e5ea7fbe5cbfbbf94304e5c1.IdentityAccountAttributeValueUpdateable, requestConfiguration *ItemAttributevalueSelfserviceRequestBuilderPostRequestConfiguration) error {
 	requestInfo, err := m.ToPostRequestInformation(ctx, body, requestConfiguration)
@@ -54,7 +54,7 @@ func (m *ItemAttributevalueSelfserviceRequestBuilder) Post(ctx context.Context, 
 	return nil
 }
 
-// ToPostRequestInformation manually set an account attribute value as selfservice. A null value will clear the override.
+// ToPostRequestInformation manually set an account attribute value as selfservice. Only allowed on the caller's own account, other accounts are refused with a 403. A null value will clear the self-service value.
 // returns a *RequestInformation when successful
 func (m *ItemAttributevalueSelfserviceRequestBuilder) ToPostRequestInformation(ctx context.Context, body ie2969523f41a2fae7d38164656da4464a9222947e5ea7fbe5cbfbbf94304e5c1.IdentityAccountAttributeValueUpdateable, requestConfiguration *ItemAttributevalueSelfserviceRequestBuilderPostRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
@@ -62,8 +62,8 @@ func (m *ItemAttributevalueSelfserviceRequestBuilder) ToPostRequestInformation(c
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
-	err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/vnd.topicus.keyhub+json;version=89", body)
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
+	err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/vnd.topicus.keyhub+json;version=90", body)
 	if err != nil {
 		return nil, err
 	}

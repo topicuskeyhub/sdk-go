@@ -14,18 +14,24 @@ type ProfileAccessProfileLifecycleEvent struct {
 	account AuthAccountPrimerable
 	// The actionName property
 	actionName *string
+	// The actionType property
+	actionType *ProfileAccessProfileLifecycleActionType
 	// The additionalObjects property
 	additionalObjects ProfileAccessProfileLifecycleEvent_additionalObjectsable
 	// The anchor property
 	anchor *ProfileAccessProfileLifecycleAnchor
 	// The attempts property
 	attempts *int32
+	// Whether the event can be restarted: it fired or failed, or its owner or its precondition cancelled it, its action does not change the account, its transition has not been undone since, no newer event of its action replaced it, and the workflow it follows still triggers its action. An event of an ITSM action whose restart creates a workflow can be restarted only while no other workflow of its action is running for the account, and a fired one only once its own workflow has ended. An event that sends a registration link can be restarted only while the account has never been active and is an active member of the access profile.
+	canRestart *bool
 	// The dueDate property
 	dueDate *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly
 	// The dueImmediately property
 	dueImmediately *bool
 	// The firedAt property
 	firedAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	// The ITSM lifecycle action whose workflow scheduled the event, when the action of the event follows workflow outcomes.
+	followedActionName *string
 	// The lastAttemptAt property
 	lastAttemptAt *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	// The lastError property
@@ -36,6 +42,10 @@ type ProfileAccessProfileLifecycleEvent struct {
 	preconditionReasonParameter *string
 	// The status property
 	status *ProfileAccessProfileLifecycleEventStatus
+	// The triggeringWorkflowStatus property
+	triggeringWorkflowStatus *ItsmItsmWorkflowStatus
+	// The uuid of the workflow whose end scheduled the event, as long as the workflow is kept.
+	triggeringWorkflowUuid *string
 	// The deadline of a waiting event, after which it fails.
 	waitingUntil *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 }
@@ -68,6 +78,12 @@ func (m *ProfileAccessProfileLifecycleEvent) GetActionName() *string {
 	return m.actionName
 }
 
+// GetActionType gets the actionType property value. The actionType property
+// returns a *ProfileAccessProfileLifecycleActionType when successful
+func (m *ProfileAccessProfileLifecycleEvent) GetActionType() *ProfileAccessProfileLifecycleActionType {
+	return m.actionType
+}
+
 // GetAdditionalObjects gets the additionalObjects property value. The additionalObjects property
 // returns a ProfileAccessProfileLifecycleEvent_additionalObjectsable when successful
 func (m *ProfileAccessProfileLifecycleEvent) GetAdditionalObjects() ProfileAccessProfileLifecycleEvent_additionalObjectsable {
@@ -84,6 +100,12 @@ func (m *ProfileAccessProfileLifecycleEvent) GetAnchor() *ProfileAccessProfileLi
 // returns a *int32 when successful
 func (m *ProfileAccessProfileLifecycleEvent) GetAttempts() *int32 {
 	return m.attempts
+}
+
+// GetCanRestart gets the canRestart property value. Whether the event can be restarted: it fired or failed, or its owner or its precondition cancelled it, its action does not change the account, its transition has not been undone since, no newer event of its action replaced it, and the workflow it follows still triggers its action. An event of an ITSM action whose restart creates a workflow can be restarted only while no other workflow of its action is running for the account, and a fired one only once its own workflow has ended. An event that sends a registration link can be restarted only while the account has never been active and is an active member of the access profile.
+// returns a *bool when successful
+func (m *ProfileAccessProfileLifecycleEvent) GetCanRestart() *bool {
+	return m.canRestart
 }
 
 // GetDueDate gets the dueDate property value. The dueDate property
@@ -122,6 +144,16 @@ func (m *ProfileAccessProfileLifecycleEvent) GetFieldDeserializers() map[string]
 		}
 		return nil
 	}
+	res["actionType"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseProfileAccessProfileLifecycleActionType)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetActionType(val.(*ProfileAccessProfileLifecycleActionType))
+		}
+		return nil
+	}
 	res["additionalObjects"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetObjectValue(CreateProfileAccessProfileLifecycleEvent_additionalObjectsFromDiscriminatorValue)
 		if err != nil {
@@ -152,6 +184,16 @@ func (m *ProfileAccessProfileLifecycleEvent) GetFieldDeserializers() map[string]
 		}
 		return nil
 	}
+	res["canRestart"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetCanRestart(val)
+		}
+		return nil
+	}
 	res["dueDate"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetDateOnlyValue()
 		if err != nil {
@@ -179,6 +221,16 @@ func (m *ProfileAccessProfileLifecycleEvent) GetFieldDeserializers() map[string]
 		}
 		if val != nil {
 			m.SetFiredAt(val)
+		}
+		return nil
+	}
+	res["followedActionName"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetFollowedActionName(val)
 		}
 		return nil
 	}
@@ -232,6 +284,26 @@ func (m *ProfileAccessProfileLifecycleEvent) GetFieldDeserializers() map[string]
 		}
 		return nil
 	}
+	res["triggeringWorkflowStatus"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseItsmItsmWorkflowStatus)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTriggeringWorkflowStatus(val.(*ItsmItsmWorkflowStatus))
+		}
+		return nil
+	}
+	res["triggeringWorkflowUuid"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTriggeringWorkflowUuid(val)
+		}
+		return nil
+	}
 	res["waitingUntil"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetTimeValue()
 		if err != nil {
@@ -249,6 +321,12 @@ func (m *ProfileAccessProfileLifecycleEvent) GetFieldDeserializers() map[string]
 // returns a *Time when successful
 func (m *ProfileAccessProfileLifecycleEvent) GetFiredAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
 	return m.firedAt
+}
+
+// GetFollowedActionName gets the followedActionName property value. The ITSM lifecycle action whose workflow scheduled the event, when the action of the event follows workflow outcomes.
+// returns a *string when successful
+func (m *ProfileAccessProfileLifecycleEvent) GetFollowedActionName() *string {
+	return m.followedActionName
 }
 
 // GetLastAttemptAt gets the lastAttemptAt property value. The lastAttemptAt property
@@ -281,6 +359,18 @@ func (m *ProfileAccessProfileLifecycleEvent) GetStatus() *ProfileAccessProfileLi
 	return m.status
 }
 
+// GetTriggeringWorkflowStatus gets the triggeringWorkflowStatus property value. The triggeringWorkflowStatus property
+// returns a *ItsmItsmWorkflowStatus when successful
+func (m *ProfileAccessProfileLifecycleEvent) GetTriggeringWorkflowStatus() *ItsmItsmWorkflowStatus {
+	return m.triggeringWorkflowStatus
+}
+
+// GetTriggeringWorkflowUuid gets the triggeringWorkflowUuid property value. The uuid of the workflow whose end scheduled the event, as long as the workflow is kept.
+// returns a *string when successful
+func (m *ProfileAccessProfileLifecycleEvent) GetTriggeringWorkflowUuid() *string {
+	return m.triggeringWorkflowUuid
+}
+
 // GetWaitingUntil gets the waitingUntil property value. The deadline of a waiting event, after which it fails.
 // returns a *Time when successful
 func (m *ProfileAccessProfileLifecycleEvent) GetWaitingUntil() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time {
@@ -295,6 +385,13 @@ func (m *ProfileAccessProfileLifecycleEvent) Serialize(writer i878a80d2330e89d26
 	}
 	{
 		err = writer.WriteObjectValue("account", m.GetAccount())
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetActionType() != nil {
+		cast := (*m.GetActionType()).String()
+		err = writer.WriteStringValue("actionType", &cast)
 		if err != nil {
 			return err
 		}
@@ -326,6 +423,13 @@ func (m *ProfileAccessProfileLifecycleEvent) Serialize(writer i878a80d2330e89d26
 			return err
 		}
 	}
+	if m.GetTriggeringWorkflowStatus() != nil {
+		cast := (*m.GetTriggeringWorkflowStatus()).String()
+		err = writer.WriteStringValue("triggeringWorkflowStatus", &cast)
+		if err != nil {
+			return err
+		}
+	}
 	return nil
 }
 
@@ -337,6 +441,11 @@ func (m *ProfileAccessProfileLifecycleEvent) SetAccount(value AuthAccountPrimera
 // SetActionName sets the actionName property value. The actionName property
 func (m *ProfileAccessProfileLifecycleEvent) SetActionName(value *string) {
 	m.actionName = value
+}
+
+// SetActionType sets the actionType property value. The actionType property
+func (m *ProfileAccessProfileLifecycleEvent) SetActionType(value *ProfileAccessProfileLifecycleActionType) {
+	m.actionType = value
 }
 
 // SetAdditionalObjects sets the additionalObjects property value. The additionalObjects property
@@ -354,6 +463,11 @@ func (m *ProfileAccessProfileLifecycleEvent) SetAttempts(value *int32) {
 	m.attempts = value
 }
 
+// SetCanRestart sets the canRestart property value. Whether the event can be restarted: it fired or failed, or its owner or its precondition cancelled it, its action does not change the account, its transition has not been undone since, no newer event of its action replaced it, and the workflow it follows still triggers its action. An event of an ITSM action whose restart creates a workflow can be restarted only while no other workflow of its action is running for the account, and a fired one only once its own workflow has ended. An event that sends a registration link can be restarted only while the account has never been active and is an active member of the access profile.
+func (m *ProfileAccessProfileLifecycleEvent) SetCanRestart(value *bool) {
+	m.canRestart = value
+}
+
 // SetDueDate sets the dueDate property value. The dueDate property
 func (m *ProfileAccessProfileLifecycleEvent) SetDueDate(value *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly) {
 	m.dueDate = value
@@ -367,6 +481,11 @@ func (m *ProfileAccessProfileLifecycleEvent) SetDueImmediately(value *bool) {
 // SetFiredAt sets the firedAt property value. The firedAt property
 func (m *ProfileAccessProfileLifecycleEvent) SetFiredAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.firedAt = value
+}
+
+// SetFollowedActionName sets the followedActionName property value. The ITSM lifecycle action whose workflow scheduled the event, when the action of the event follows workflow outcomes.
+func (m *ProfileAccessProfileLifecycleEvent) SetFollowedActionName(value *string) {
+	m.followedActionName = value
 }
 
 // SetLastAttemptAt sets the lastAttemptAt property value. The lastAttemptAt property
@@ -394,6 +513,16 @@ func (m *ProfileAccessProfileLifecycleEvent) SetStatus(value *ProfileAccessProfi
 	m.status = value
 }
 
+// SetTriggeringWorkflowStatus sets the triggeringWorkflowStatus property value. The triggeringWorkflowStatus property
+func (m *ProfileAccessProfileLifecycleEvent) SetTriggeringWorkflowStatus(value *ItsmItsmWorkflowStatus) {
+	m.triggeringWorkflowStatus = value
+}
+
+// SetTriggeringWorkflowUuid sets the triggeringWorkflowUuid property value. The uuid of the workflow whose end scheduled the event, as long as the workflow is kept.
+func (m *ProfileAccessProfileLifecycleEvent) SetTriggeringWorkflowUuid(value *string) {
+	m.triggeringWorkflowUuid = value
+}
+
 // SetWaitingUntil sets the waitingUntil property value. The deadline of a waiting event, after which it fails.
 func (m *ProfileAccessProfileLifecycleEvent) SetWaitingUntil(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
 	m.waitingUntil = value
@@ -404,30 +533,40 @@ type ProfileAccessProfileLifecycleEventable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetAccount() AuthAccountPrimerable
 	GetActionName() *string
+	GetActionType() *ProfileAccessProfileLifecycleActionType
 	GetAdditionalObjects() ProfileAccessProfileLifecycleEvent_additionalObjectsable
 	GetAnchor() *ProfileAccessProfileLifecycleAnchor
 	GetAttempts() *int32
+	GetCanRestart() *bool
 	GetDueDate() *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly
 	GetDueImmediately() *bool
 	GetFiredAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+	GetFollowedActionName() *string
 	GetLastAttemptAt() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	GetLastError() *string
 	GetPreconditionReason() *ProfileAccessProfileLifecyclePreconditionReason
 	GetPreconditionReasonParameter() *string
 	GetStatus() *ProfileAccessProfileLifecycleEventStatus
+	GetTriggeringWorkflowStatus() *ItsmItsmWorkflowStatus
+	GetTriggeringWorkflowUuid() *string
 	GetWaitingUntil() *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
 	SetAccount(value AuthAccountPrimerable)
 	SetActionName(value *string)
+	SetActionType(value *ProfileAccessProfileLifecycleActionType)
 	SetAdditionalObjects(value ProfileAccessProfileLifecycleEvent_additionalObjectsable)
 	SetAnchor(value *ProfileAccessProfileLifecycleAnchor)
 	SetAttempts(value *int32)
+	SetCanRestart(value *bool)
 	SetDueDate(value *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly)
 	SetDueImmediately(value *bool)
 	SetFiredAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
+	SetFollowedActionName(value *string)
 	SetLastAttemptAt(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 	SetLastError(value *string)
 	SetPreconditionReason(value *ProfileAccessProfileLifecyclePreconditionReason)
 	SetPreconditionReasonParameter(value *string)
 	SetStatus(value *ProfileAccessProfileLifecycleEventStatus)
+	SetTriggeringWorkflowStatus(value *ItsmItsmWorkflowStatus)
+	SetTriggeringWorkflowUuid(value *string)
 	SetWaitingUntil(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
 }

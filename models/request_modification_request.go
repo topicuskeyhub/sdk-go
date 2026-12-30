@@ -150,6 +150,8 @@ func CreateRequestModificationRequestFromDiscriminatorValue(parseNode i878a80d23
 					return NewRequestTransferProvisionedSystemOwnershipRequest(), nil
 				case "request.TransferServiceAccountAdministrationRequest":
 					return NewRequestTransferServiceAccountAdministrationRequest(), nil
+				case "request.UpdateAccessProfileGroupRequest":
+					return NewRequestUpdateAccessProfileGroupRequest(), nil
 				case "request.UpdateGroupMembershipRequest":
 					return NewRequestUpdateGroupMembershipRequest(), nil
 				case "request.UpdateLicenseRequest":

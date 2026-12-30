@@ -17,7 +17,7 @@ type ItemInternalaccountWithInternalaccountItemRequestBuilder struct {
 
 // ItemInternalaccountWithInternalaccountItemRequestBuilderDeleteQueryParameters removes the specified internal accounts from a directory, including the associated KeyHub account. When 'firePendingLifecycleEvents=true' is passed as query parameter, the account's pending access profile lifecycle events are fired (delivering their mail) before deletion instead of being cancelled.
 type ItemInternalaccountWithInternalaccountItemRequestBuilderDeleteQueryParameters struct {
-	// When true, the account's pending access profile lifecycle events are fired before deletion instead of being cancelled.
+	// When true, the account's pending access profile lifecycle events are fired before deletion instead of being cancelled. Events of actions on the KeyHub account itself are cancelled either way.
 	FirePendingLifecycleEvents *bool "uriparametername:\"firePendingLifecycleEvents\""
 }
 
@@ -166,7 +166,7 @@ func (m *ItemInternalaccountWithInternalaccountItemRequestBuilder) ToDeleteReque
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
 	return requestInfo, nil
 }
 
@@ -181,7 +181,7 @@ func (m *ItemInternalaccountWithInternalaccountItemRequestBuilder) ToGetRequestI
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
 	return requestInfo, nil
 }
 
@@ -196,8 +196,8 @@ func (m *ItemInternalaccountWithInternalaccountItemRequestBuilder) ToPutRequestI
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
-	err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/vnd.topicus.keyhub+json;version=89", body)
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
+	err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/vnd.topicus.keyhub+json;version=90", body)
 	if err != nil {
 		return nil, err
 	}

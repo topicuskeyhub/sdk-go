@@ -56,6 +56,8 @@ func CreateRequestAbstractAccessProfileModificationRequestFromDiscriminatorValue
 					return NewRequestRemoveAccessProfileRequest(), nil
 				case "request.TransferAccessProfileOwnershipRequest":
 					return NewRequestTransferAccessProfileOwnershipRequest(), nil
+				case "request.UpdateAccessProfileGroupRequest":
+					return NewRequestUpdateAccessProfileGroupRequest(), nil
 				}
 			}
 		}

@@ -120,6 +120,12 @@ func (m *ItsmsystemRequestBuilder) ByItsmsystemidInt64(itsmsystemid int64) *With
 	return NewWithItsmsystemItemRequestBuilderInternal(urlTplParams, m.BaseRequestBuilder.RequestAdapter)
 }
 
+// Connectorschema the connectorschema property
+// returns a *ConnectorschemaRequestBuilder when successful
+func (m *ItsmsystemRequestBuilder) Connectorschema() *ConnectorschemaRequestBuilder {
+	return NewConnectorschemaRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // NewItsmsystemRequestBuilderInternal instantiates a new ItsmsystemRequestBuilder and sets the default values.
 func NewItsmsystemRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *ItsmsystemRequestBuilder {
 	m := &ItsmsystemRequestBuilder{
@@ -188,7 +194,7 @@ func (m *ItsmsystemRequestBuilder) ToGetRequestInformation(ctx context.Context, 
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
 	return requestInfo, nil
 }
 
@@ -203,8 +209,8 @@ func (m *ItsmsystemRequestBuilder) ToPostRequestInformation(ctx context.Context,
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
-	err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/vnd.topicus.keyhub+json;version=89", body)
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
+	err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/vnd.topicus.keyhub+json;version=90", body)
 	if err != nil {
 		return nil, err
 	}

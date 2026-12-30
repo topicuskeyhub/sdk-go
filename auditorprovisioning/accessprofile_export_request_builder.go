@@ -15,10 +15,15 @@ type AccessprofileExportRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// AccessprofileExportRequestBuilderPostQueryParameters prepares an export of groups-on-system and access profiles using the filtering specified in the query parameters. The URI of the export can be found in the returned Location header. This URI is valid for 2 minutes after being generated.
+// AccessprofileExportRequestBuilderPostQueryParameters prepares an export of groups-on-system and access profiles using the filtering specified in the query parameters. The URI of the export can be found in the returned Location header. This URI is valid for 2 minutes after being generated and can be used for a single download.
 type AccessprofileExportRequestBuilderPostQueryParameters struct {
 	// Only return groups on system that have an access profile provisioning link with one of the given access profiles, specified by id. This parameter supports composition with all parameters from the access profile resource.
 	AccessProfile []int64 "uriparametername:\"accessProfile\""
+	// Filter groups on system on the account provisioning status.
+	// Deprecated: This property is deprecated, use AccountProvisioningAsProvisioningGroupOnSystemProvisioningStatus instead
+	AccountProvisioning []string "uriparametername:\"accountProvisioning\""
+	// Filter groups on system on the account provisioning status.
+	AccountProvisioningAsProvisioningGroupOnSystemProvisioningStatus []ie2969523f41a2fae7d38164656da4464a9222947e5ea7fbe5cbfbbf94304e5c1.ProvisioningGroupOnSystemProvisioningStatus "uriparametername:\"accountProvisioning\""
 	// Filter the groups on system on groups that perform technical administration for the systems they belong to, specified by id. This parameter supports composition with all parameters from the group resource.
 	AdminnedBy []int64 "uriparametername:\"adminnedBy\""
 	// Return all or no records. This can be useful when composing parameters.
@@ -57,6 +62,8 @@ type AccessprofileExportRequestBuilderPostQueryParameters struct {
 	OwnedBy []int64 "uriparametername:\"ownedBy\""
 	// Filter records on a complex CQL query.
 	Q []string "uriparametername:\"q\""
+	// Only return groups on system that can be removed from their system (true): their type supports deprovisioning and their system is active. False returns the others.
+	Removable []bool "uriparametername:\"removable\""
 	// Sort the items. Use 'asc-<name>' for ascending and 'desc-<name>' for descending order.
 	Sort []string "uriparametername:\"sort\""
 	// Only return groups that are the on one of the given systems, specified by id. This parameter supports composition with all parameters from the systems resource.
@@ -72,6 +79,8 @@ type AccessprofileExportRequestBuilderPostQueryParameters struct {
 	Type []string "uriparametername:\"type\""
 	// Filter groups on system on the type.
 	TypeAsProvisioningGroupOnSystemType []ie2969523f41a2fae7d38164656da4464a9222947e5ea7fbe5cbfbbf94304e5c1.ProvisioningGroupOnSystemType "uriparametername:\"type\""
+	// Only return groups on system that no group, access profile or service account has access to (true), or only those that one of them has (false). Access to the same group on another system with the same directory counts too.
+	Unused []bool "uriparametername:\"unused\""
 	// Filter results on one or more UUIDs.
 	Uuid []string "uriparametername:\"uuid\""
 }
@@ -89,7 +98,7 @@ type AccessprofileExportRequestBuilderPostRequestConfiguration struct {
 // NewAccessprofileExportRequestBuilderInternal instantiates a new AccessprofileExportRequestBuilder and sets the default values.
 func NewAccessprofileExportRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *AccessprofileExportRequestBuilder {
 	m := &AccessprofileExportRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/auditorprovisioning/accessprofile/export{?accessProfile*,adminnedBy*,any*,contentAdminnedBy*,createdAfter*,createdBefore*,exclude*,group*,id*,modifiedSince*,nameContains*,nameDoesNotStartWith*,nameInSystem*,nameStartsWith*,notLinkedToGroup*,notLinkedToServiceAccount*,organizationalUnit*,organizationalUnitForEnforcement*,ownedBy*,q*,sort*,system*,systemForEnforcement*,systemOwnedBy*,tier2OwnedBy*,type*,uuid*}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/auditorprovisioning/accessprofile/export{?accessProfile*,accountProvisioning*,adminnedBy*,any*,contentAdminnedBy*,createdAfter*,createdBefore*,exclude*,group*,id*,modifiedSince*,nameContains*,nameDoesNotStartWith*,nameInSystem*,nameStartsWith*,notLinkedToGroup*,notLinkedToServiceAccount*,organizationalUnit*,organizationalUnitForEnforcement*,ownedBy*,q*,removable*,sort*,system*,systemForEnforcement*,systemOwnedBy*,tier2OwnedBy*,type*,unused*,uuid*}", pathParameters),
 	}
 	return m
 }
@@ -101,7 +110,7 @@ func NewAccessprofileExportRequestBuilder(rawUrl string, requestAdapter i2ae4187
 	return NewAccessprofileExportRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Post prepares an export of groups-on-system and access profiles using the filtering specified in the query parameters. The URI of the export can be found in the returned Location header. This URI is valid for 2 minutes after being generated.
+// Post prepares an export of groups-on-system and access profiles using the filtering specified in the query parameters. The URI of the export can be found in the returned Location header. This URI is valid for 2 minutes after being generated and can be used for a single download.
 // returns a ErrorReport error when the service returns a 4XX or 5XX status code
 func (m *AccessprofileExportRequestBuilder) Post(ctx context.Context, requestConfiguration *AccessprofileExportRequestBuilderPostRequestConfiguration) error {
 	requestInfo, err := m.ToPostRequestInformation(ctx, requestConfiguration)
@@ -118,7 +127,7 @@ func (m *AccessprofileExportRequestBuilder) Post(ctx context.Context, requestCon
 	return nil
 }
 
-// ToPostRequestInformation prepares an export of groups-on-system and access profiles using the filtering specified in the query parameters. The URI of the export can be found in the returned Location header. This URI is valid for 2 minutes after being generated.
+// ToPostRequestInformation prepares an export of groups-on-system and access profiles using the filtering specified in the query parameters. The URI of the export can be found in the returned Location header. This URI is valid for 2 minutes after being generated and can be used for a single download.
 // returns a *RequestInformation when successful
 func (m *AccessprofileExportRequestBuilder) ToPostRequestInformation(ctx context.Context, requestConfiguration *AccessprofileExportRequestBuilderPostRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
@@ -129,7 +138,7 @@ func (m *AccessprofileExportRequestBuilder) ToPostRequestInformation(ctx context
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
 	return requestInfo, nil
 }
 

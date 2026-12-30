@@ -50,6 +50,8 @@ func CreateNotificationNotificationFromDiscriminatorValue(parseNode i878a80d2330
 					return NewNotificationLicenseStatusNotification(), nil
 				case "notification.ModificationRequestNotification":
 					return NewNotificationModificationRequestNotification(), nil
+				case "notification.ObsoleteVaultRecoveryKeyNotification":
+					return NewNotificationObsoleteVaultRecoveryKeyNotification(), nil
 				case "notification.OldApiVersionUsageNotification":
 					return NewNotificationOldApiVersionUsageNotification(), nil
 				case "notification.ProvisionConfigRequiredNotification":

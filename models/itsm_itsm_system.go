@@ -27,6 +27,8 @@ type ItsmItsmSystem struct {
 	tls *TLSLevel
 	// The trustedCertificate property
 	trustedCertificate CertificateCertificatePrimerable
+	// The workflowMaxAge property
+	workflowMaxAge ItsmItsmSystem_workflowMaxAgeable
 }
 
 // NewItsmItsmSystem instantiates a new ItsmItsmSystem and sets the default values.
@@ -163,6 +165,16 @@ func (m *ItsmItsmSystem) GetFieldDeserializers() map[string]func(i878a80d2330e89
 		}
 		return nil
 	}
+	res["workflowMaxAge"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateItsmItsmSystem_workflowMaxAgeFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetWorkflowMaxAge(val.(ItsmItsmSystem_workflowMaxAgeable))
+		}
+		return nil
+	}
 	return res
 }
 
@@ -194,6 +206,12 @@ func (m *ItsmItsmSystem) GetTls() *TLSLevel {
 // returns a CertificateCertificatePrimerable when successful
 func (m *ItsmItsmSystem) GetTrustedCertificate() CertificateCertificatePrimerable {
 	return m.trustedCertificate
+}
+
+// GetWorkflowMaxAge gets the workflowMaxAge property value. The workflowMaxAge property
+// returns a ItsmItsmSystem_workflowMaxAgeable when successful
+func (m *ItsmItsmSystem) GetWorkflowMaxAge() ItsmItsmSystem_workflowMaxAgeable {
+	return m.workflowMaxAge
 }
 
 // Serialize serializes information the current object
@@ -258,6 +276,12 @@ func (m *ItsmItsmSystem) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a
 			return err
 		}
 	}
+	{
+		err = writer.WriteObjectValue("workflowMaxAge", m.GetWorkflowMaxAge())
+		if err != nil {
+			return err
+		}
+	}
 	return nil
 }
 
@@ -306,6 +330,11 @@ func (m *ItsmItsmSystem) SetTrustedCertificate(value CertificateCertificatePrime
 	m.trustedCertificate = value
 }
 
+// SetWorkflowMaxAge sets the workflowMaxAge property value. The workflowMaxAge property
+func (m *ItsmItsmSystem) SetWorkflowMaxAge(value ItsmItsmSystem_workflowMaxAgeable) {
+	m.workflowMaxAge = value
+}
+
 type ItsmItsmSystemable interface {
 	ItsmItsmSystemPrimerable
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
@@ -318,6 +347,7 @@ type ItsmItsmSystemable interface {
 	GetTechnicalAdministrator() GroupGroupPrimerable
 	GetTls() *TLSLevel
 	GetTrustedCertificate() CertificateCertificatePrimerable
+	GetWorkflowMaxAge() ItsmItsmSystem_workflowMaxAgeable
 	SetAdditionalObjects(value ItsmItsmSystem_additionalObjectsable)
 	SetConnectorAuthentication(value *string)
 	SetConnectorConfiguration(value *string)
@@ -327,4 +357,5 @@ type ItsmItsmSystemable interface {
 	SetTechnicalAdministrator(value GroupGroupPrimerable)
 	SetTls(value *TLSLevel)
 	SetTrustedCertificate(value CertificateCertificatePrimerable)
+	SetWorkflowMaxAge(value ItsmItsmSystem_workflowMaxAgeable)
 }

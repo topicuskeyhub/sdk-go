@@ -46,10 +46,16 @@ func CreateNonLinkableFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a
 					return NewAuthAccountChangeTheme(), nil
 				case "auth.AccountEmployment":
 					return NewAuthAccountEmployment(), nil
+				case "auth.AccountEmploymentAttributeValue":
+					return NewAuthAccountEmploymentAttributeValue(), nil
 				case "auth.AccountIdentitySource":
 					return NewAuthAccountIdentitySource(), nil
 				case "auth.AccountIdentitySources":
 					return NewAuthAccountIdentitySources(), nil
+				case "auth.AccountIdentitySourceVersion":
+					return NewAuthAccountIdentitySourceVersion(), nil
+				case "auth.AccountIdentitySourceVersions":
+					return NewAuthAccountIdentitySourceVersions(), nil
 				case "auth.AccountRecoveryStatus":
 					return NewAuthAccountRecoveryStatus(), nil
 				case "auth.AccountsAuditStats":
@@ -66,6 +72,12 @@ func CreateNonLinkableFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a
 					return NewAuthMoveInternalAccount(), nil
 				case "client.ClientApplicationStatus":
 					return NewClientClientApplicationStatus(), nil
+				case "connector.ConnectorConfigurationField":
+					return NewConnectorConnectorConfigurationField(), nil
+				case "connector.ConnectorConfigurationSchema":
+					return NewConnectorConnectorConfigurationSchema(), nil
+				case "connector.ConnectorFieldChoice":
+					return NewConnectorConnectorFieldChoice(), nil
 				case "directory.AccountDirectoryStatusReport":
 					return NewDirectoryAccountDirectoryStatusReport(), nil
 				case "GenerateSecret":
@@ -92,12 +104,16 @@ func CreateNonLinkableFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a
 					return NewGroupGroupsAuditStats(), nil
 				case "identity.AccountAttributeDefinitionProperty":
 					return NewIdentityAccountAttributeDefinitionProperty(), nil
+				case "identity.AccountAttributeManagingProfiles":
+					return NewIdentityAccountAttributeManagingProfiles(), nil
 				case "identity.AccountAttributeValueSelection":
 					return NewIdentityAccountAttributeValueSelection(), nil
 				case "identity.AccountAttributeValueUpdate":
 					return NewIdentityAccountAttributeValueUpdate(), nil
 				case "identitysource.IdentitySourceAttributeMapping":
 					return NewIdentitysourceIdentitySourceAttributeMapping(), nil
+				case "identitysource.IdentitySourceEmploymentAttributeMapping":
+					return NewIdentitysourceIdentitySourceEmploymentAttributeMapping(), nil
 				case "identitysource.ImportedDocumentSummary":
 					return NewIdentitysourceImportedDocumentSummary(), nil
 				case "ItemCount":
@@ -112,6 +128,8 @@ func CreateNonLinkableFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a
 					return NewLaunchpadDisplayedLaunchpadTiles(), nil
 				case "license.KeyHubLicenseInfo":
 					return NewLicenseKeyHubLicenseInfo(), nil
+				case "log.OperationLogJob":
+					return NewLogOperationLogJob(), nil
 				case "mark.ItemMarker":
 					return NewMarkItemMarker(), nil
 				case "mark.ItemMarkers":
@@ -136,6 +154,8 @@ func CreateNonLinkableFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a
 					return NewNotificationNotification(), nil
 				case "notification.Notifications":
 					return NewNotificationNotifications(), nil
+				case "notification.ObsoleteVaultRecoveryKeyNotification":
+					return NewNotificationObsoleteVaultRecoveryKeyNotification(), nil
 				case "notification.OldApiVersionUsageNotification":
 					return NewNotificationOldApiVersionUsageNotification(), nil
 				case "notification.ProvisionConfigRequiredNotification":
@@ -158,6 +178,14 @@ func CreateNonLinkableFromDiscriminatorValue(parseNode i878a80d2330e89d26896388a
 					return NewProvisioningChangeProvisionedSystemStatus(), nil
 				case "provisioning.CircuitBreakerStatistics":
 					return NewProvisioningCircuitBreakerStatistics(), nil
+				case "provisioning.GroupOnSystemCleanup":
+					return NewProvisioningGroupOnSystemCleanup(), nil
+				case "provisioning.GroupOnSystemCleanupJob":
+					return NewProvisioningGroupOnSystemCleanupJob(), nil
+				case "provisioning.GroupOnSystemCleanupOutcome":
+					return NewProvisioningGroupOnSystemCleanupOutcome(), nil
+				case "provisioning.GroupOnSystemCleanupRequest":
+					return NewProvisioningGroupOnSystemCleanupRequest(), nil
 				case "provisioning.GroupOnSystemTypes":
 					return NewProvisioningGroupOnSystemTypes(), nil
 				case "provisioning.GroupProvisioningStatus":

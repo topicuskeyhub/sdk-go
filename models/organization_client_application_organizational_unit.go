@@ -9,6 +9,8 @@ import (
 
 type OrganizationClientApplicationOrganizationalUnit struct {
 	OrganizationOrganizationalUnitPrimer
+	// The additionalObjects property
+	additionalObjects OrganizationClientApplicationOrganizationalUnit_additionalObjectsable
 }
 
 // NewOrganizationClientApplicationOrganizationalUnit instantiates a new OrganizationClientApplicationOrganizationalUnit and sets the default values.
@@ -27,10 +29,26 @@ func CreateOrganizationClientApplicationOrganizationalUnitFromDiscriminatorValue
 	return NewOrganizationClientApplicationOrganizationalUnit(), nil
 }
 
+// GetAdditionalObjects gets the additionalObjects property value. The additionalObjects property
+// returns a OrganizationClientApplicationOrganizationalUnit_additionalObjectsable when successful
+func (m *OrganizationClientApplicationOrganizationalUnit) GetAdditionalObjects() OrganizationClientApplicationOrganizationalUnit_additionalObjectsable {
+	return m.additionalObjects
+}
+
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *OrganizationClientApplicationOrganizationalUnit) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := m.OrganizationOrganizationalUnitPrimer.GetFieldDeserializers()
+	res["additionalObjects"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateOrganizationClientApplicationOrganizationalUnit_additionalObjectsFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetAdditionalObjects(val.(OrganizationClientApplicationOrganizationalUnit_additionalObjectsable))
+		}
+		return nil
+	}
 	return res
 }
 
@@ -40,10 +58,23 @@ func (m *OrganizationClientApplicationOrganizationalUnit) Serialize(writer i878a
 	if err != nil {
 		return err
 	}
+	{
+		err = writer.WriteObjectValue("additionalObjects", m.GetAdditionalObjects())
+		if err != nil {
+			return err
+		}
+	}
 	return nil
+}
+
+// SetAdditionalObjects sets the additionalObjects property value. The additionalObjects property
+func (m *OrganizationClientApplicationOrganizationalUnit) SetAdditionalObjects(value OrganizationClientApplicationOrganizationalUnit_additionalObjectsable) {
+	m.additionalObjects = value
 }
 
 type OrganizationClientApplicationOrganizationalUnitable interface {
 	OrganizationOrganizationalUnitPrimerable
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+	GetAdditionalObjects() OrganizationClientApplicationOrganizationalUnit_additionalObjectsable
+	SetAdditionalObjects(value OrganizationClientApplicationOrganizationalUnit_additionalObjectsable)
 }

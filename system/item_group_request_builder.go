@@ -21,6 +21,11 @@ type ItemGroupRequestBuilder struct {
 type ItemGroupRequestBuilderGetQueryParameters struct {
 	// Only return groups on system that have an access profile provisioning link with one of the given access profiles, specified by id. This parameter supports composition with all parameters from the access profile resource.
 	AccessProfile []int64 "uriparametername:\"accessProfile\""
+	// Filter groups on system on the account provisioning status.
+	// Deprecated: This property is deprecated, use AccountProvisioningAsProvisioningGroupOnSystemProvisioningStatus instead
+	AccountProvisioning []string "uriparametername:\"accountProvisioning\""
+	// Filter groups on system on the account provisioning status.
+	AccountProvisioningAsProvisioningGroupOnSystemProvisioningStatus []ie2969523f41a2fae7d38164656da4464a9222947e5ea7fbe5cbfbbf94304e5c1.ProvisioningGroupOnSystemProvisioningStatus "uriparametername:\"accountProvisioning\""
 	// Request additional information to be returned for every record.
 	// Deprecated: This property is deprecated, use AdditionalAsGetAdditionalQueryParameterType instead
 	Additional []string "uriparametername:\"additional\""
@@ -64,6 +69,8 @@ type ItemGroupRequestBuilderGetQueryParameters struct {
 	OwnedBy []int64 "uriparametername:\"ownedBy\""
 	// Filter records on a complex CQL query.
 	Q []string "uriparametername:\"q\""
+	// Only return groups on system that can be removed from their system (true): their type supports deprovisioning and their system is active. False returns the others.
+	Removable []bool "uriparametername:\"removable\""
 	// Sort the items. Use 'asc-<name>' for ascending and 'desc-<name>' for descending order.
 	Sort []string "uriparametername:\"sort\""
 	// Only return groups that are the on one of the given systems, specified by id. This parameter supports composition with all parameters from the systems resource.
@@ -79,6 +86,8 @@ type ItemGroupRequestBuilderGetQueryParameters struct {
 	Type []string "uriparametername:\"type\""
 	// Filter groups on system on the type.
 	TypeAsProvisioningGroupOnSystemType []ie2969523f41a2fae7d38164656da4464a9222947e5ea7fbe5cbfbbf94304e5c1.ProvisioningGroupOnSystemType "uriparametername:\"type\""
+	// Only return groups on system that no group, access profile or service account has access to (true), or only those that one of them has (false). Access to the same group on another system with the same directory counts too.
+	Unused []bool "uriparametername:\"unused\""
 	// Filter results on one or more UUIDs.
 	Uuid []string "uriparametername:\"uuid\""
 }
@@ -140,7 +149,7 @@ func (m *ItemGroupRequestBuilder) ByGroupidInt64(groupid int64) *ItemGroupWithGr
 // NewItemGroupRequestBuilderInternal instantiates a new ItemGroupRequestBuilder and sets the default values.
 func NewItemGroupRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *ItemGroupRequestBuilder {
 	m := &ItemGroupRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/system/{systemid}/group{?accessProfile*,additional*,adminnedBy*,any*,contentAdminnedBy*,createdAfter*,createdBefore*,exclude*,group*,id*,modifiedSince*,nameContains*,nameDoesNotStartWith*,nameInSystem*,nameStartsWith*,notLinkedToGroup*,notLinkedToServiceAccount*,organizationalUnit*,organizationalUnitForEnforcement*,ownedBy*,q*,sort*,system*,systemForEnforcement*,systemOwnedBy*,tier2OwnedBy*,type*,uuid*}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/system/{systemid}/group{?accessProfile*,accountProvisioning*,additional*,adminnedBy*,any*,contentAdminnedBy*,createdAfter*,createdBefore*,exclude*,group*,id*,modifiedSince*,nameContains*,nameDoesNotStartWith*,nameInSystem*,nameStartsWith*,notLinkedToGroup*,notLinkedToServiceAccount*,organizationalUnit*,organizationalUnitForEnforcement*,ownedBy*,q*,removable*,sort*,system*,systemForEnforcement*,systemOwnedBy*,tier2OwnedBy*,type*,unused*,uuid*}", pathParameters),
 	}
 	return m
 }
@@ -205,7 +214,7 @@ func (m *ItemGroupRequestBuilder) ToGetRequestInformation(ctx context.Context, r
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
 	return requestInfo, nil
 }
 
@@ -220,8 +229,8 @@ func (m *ItemGroupRequestBuilder) ToPostRequestInformation(ctx context.Context, 
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
-	err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/vnd.topicus.keyhub+json;version=89", body)
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
+	err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/vnd.topicus.keyhub+json;version=90", body)
 	if err != nil {
 		return nil, err
 	}

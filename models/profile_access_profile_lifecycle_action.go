@@ -13,12 +13,18 @@ type ProfileAccessProfileLifecycleAction struct {
 	additionalObjects ProfileAccessProfileLifecycleAction_additionalObjectsable
 	// The anchor property
 	anchor *ProfileAccessProfileLifecycleAnchor
+	// The followsActionName property
+	followsActionName *string
 	// The name property
 	name *string
 	// The offset property
 	offset ProfileAccessProfileLifecycleAction_offsetable
+	// The outcomes property
+	outcomes []ItsmItsmWorkflowStatus
 	// The type property
 	profileAccessProfileLifecycleActionType *ProfileAccessProfileLifecycleActionType
+	// The trigger property
+	trigger *ProfileAccessProfileLifecycleTrigger
 }
 
 // NewProfileAccessProfileLifecycleAction instantiates a new ProfileAccessProfileLifecycleAction and sets the default values.
@@ -46,10 +52,22 @@ func CreateProfileAccessProfileLifecycleActionFromDiscriminatorValue(parseNode i
 			}
 			if mappingValue != nil {
 				switch *mappingValue {
+				case "profile.AccessProfileAccountLifecycleAction":
+					return NewProfileAccessProfileAccountLifecycleAction(), nil
+				case "profile.AccessProfileDeleteAccountLifecycleAction":
+					return NewProfileAccessProfileDeleteAccountLifecycleAction(), nil
+				case "profile.AccessProfileDisableAccountLifecycleAction":
+					return NewProfileAccessProfileDisableAccountLifecycleAction(), nil
+				case "profile.AccessProfileEnableAccountLifecycleAction":
+					return NewProfileAccessProfileEnableAccountLifecycleAction(), nil
 				case "profile.AccessProfileItsmLifecycleAction":
 					return NewProfileAccessProfileItsmLifecycleAction(), nil
+				case "profile.AccessProfileMailingLifecycleAction":
+					return NewProfileAccessProfileMailingLifecycleAction(), nil
 				case "profile.AccessProfileMailLifecycleAction":
 					return NewProfileAccessProfileMailLifecycleAction(), nil
+				case "profile.AccessProfileSendRegistrationLinkLifecycleAction":
+					return NewProfileAccessProfileSendRegistrationLinkLifecycleAction(), nil
 				}
 			}
 		}
@@ -93,6 +111,16 @@ func (m *ProfileAccessProfileLifecycleAction) GetFieldDeserializers() map[string
 		}
 		return nil
 	}
+	res["followsActionName"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetFollowsActionName(val)
+		}
+		return nil
+	}
 	res["name"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -113,6 +141,22 @@ func (m *ProfileAccessProfileLifecycleAction) GetFieldDeserializers() map[string
 		}
 		return nil
 	}
+	res["outcomes"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetCollectionOfEnumValues(ParseItsmItsmWorkflowStatus)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			res := make([]ItsmItsmWorkflowStatus, len(val))
+			for i, v := range val {
+				if v != nil {
+					res[i] = *(v.(*ItsmItsmWorkflowStatus))
+				}
+			}
+			m.SetOutcomes(res)
+		}
+		return nil
+	}
 	res["type"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetEnumValue(ParseProfileAccessProfileLifecycleActionType)
 		if err != nil {
@@ -123,7 +167,23 @@ func (m *ProfileAccessProfileLifecycleAction) GetFieldDeserializers() map[string
 		}
 		return nil
 	}
+	res["trigger"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseProfileAccessProfileLifecycleTrigger)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetTrigger(val.(*ProfileAccessProfileLifecycleTrigger))
+		}
+		return nil
+	}
 	return res
+}
+
+// GetFollowsActionName gets the followsActionName property value. The followsActionName property
+// returns a *string when successful
+func (m *ProfileAccessProfileLifecycleAction) GetFollowsActionName() *string {
+	return m.followsActionName
 }
 
 // GetName gets the name property value. The name property
@@ -138,10 +198,22 @@ func (m *ProfileAccessProfileLifecycleAction) GetOffset() ProfileAccessProfileLi
 	return m.offset
 }
 
+// GetOutcomes gets the outcomes property value. The outcomes property
+// returns a []ItsmItsmWorkflowStatus when successful
+func (m *ProfileAccessProfileLifecycleAction) GetOutcomes() []ItsmItsmWorkflowStatus {
+	return m.outcomes
+}
+
 // GetProfileAccessProfileLifecycleActionType gets the type property value. The type property
 // returns a *ProfileAccessProfileLifecycleActionType when successful
 func (m *ProfileAccessProfileLifecycleAction) GetProfileAccessProfileLifecycleActionType() *ProfileAccessProfileLifecycleActionType {
 	return m.profileAccessProfileLifecycleActionType
+}
+
+// GetTrigger gets the trigger property value. The trigger property
+// returns a *ProfileAccessProfileLifecycleTrigger when successful
+func (m *ProfileAccessProfileLifecycleAction) GetTrigger() *ProfileAccessProfileLifecycleTrigger {
+	return m.trigger
 }
 
 // Serialize serializes information the current object
@@ -164,6 +236,12 @@ func (m *ProfileAccessProfileLifecycleAction) Serialize(writer i878a80d2330e89d2
 		}
 	}
 	{
+		err = writer.WriteStringValue("followsActionName", m.GetFollowsActionName())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err = writer.WriteStringValue("name", m.GetName())
 		if err != nil {
 			return err
@@ -175,9 +253,22 @@ func (m *ProfileAccessProfileLifecycleAction) Serialize(writer i878a80d2330e89d2
 			return err
 		}
 	}
+	if m.GetOutcomes() != nil {
+		err = writer.WriteCollectionOfStringValues("outcomes", SerializeItsmItsmWorkflowStatus(m.GetOutcomes()))
+		if err != nil {
+			return err
+		}
+	}
 	if m.GetProfileAccessProfileLifecycleActionType() != nil {
 		cast := (*m.GetProfileAccessProfileLifecycleActionType()).String()
 		err = writer.WriteStringValue("type", &cast)
+		if err != nil {
+			return err
+		}
+	}
+	if m.GetTrigger() != nil {
+		cast := (*m.GetTrigger()).String()
+		err = writer.WriteStringValue("trigger", &cast)
 		if err != nil {
 			return err
 		}
@@ -195,6 +286,11 @@ func (m *ProfileAccessProfileLifecycleAction) SetAnchor(value *ProfileAccessProf
 	m.anchor = value
 }
 
+// SetFollowsActionName sets the followsActionName property value. The followsActionName property
+func (m *ProfileAccessProfileLifecycleAction) SetFollowsActionName(value *string) {
+	m.followsActionName = value
+}
+
 // SetName sets the name property value. The name property
 func (m *ProfileAccessProfileLifecycleAction) SetName(value *string) {
 	m.name = value
@@ -205,9 +301,19 @@ func (m *ProfileAccessProfileLifecycleAction) SetOffset(value ProfileAccessProfi
 	m.offset = value
 }
 
+// SetOutcomes sets the outcomes property value. The outcomes property
+func (m *ProfileAccessProfileLifecycleAction) SetOutcomes(value []ItsmItsmWorkflowStatus) {
+	m.outcomes = value
+}
+
 // SetProfileAccessProfileLifecycleActionType sets the type property value. The type property
 func (m *ProfileAccessProfileLifecycleAction) SetProfileAccessProfileLifecycleActionType(value *ProfileAccessProfileLifecycleActionType) {
 	m.profileAccessProfileLifecycleActionType = value
+}
+
+// SetTrigger sets the trigger property value. The trigger property
+func (m *ProfileAccessProfileLifecycleAction) SetTrigger(value *ProfileAccessProfileLifecycleTrigger) {
+	m.trigger = value
 }
 
 type ProfileAccessProfileLifecycleActionable interface {
@@ -215,12 +321,18 @@ type ProfileAccessProfileLifecycleActionable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetAdditionalObjects() ProfileAccessProfileLifecycleAction_additionalObjectsable
 	GetAnchor() *ProfileAccessProfileLifecycleAnchor
+	GetFollowsActionName() *string
 	GetName() *string
 	GetOffset() ProfileAccessProfileLifecycleAction_offsetable
+	GetOutcomes() []ItsmItsmWorkflowStatus
 	GetProfileAccessProfileLifecycleActionType() *ProfileAccessProfileLifecycleActionType
+	GetTrigger() *ProfileAccessProfileLifecycleTrigger
 	SetAdditionalObjects(value ProfileAccessProfileLifecycleAction_additionalObjectsable)
 	SetAnchor(value *ProfileAccessProfileLifecycleAnchor)
+	SetFollowsActionName(value *string)
 	SetName(value *string)
 	SetOffset(value ProfileAccessProfileLifecycleAction_offsetable)
+	SetOutcomes(value []ItsmItsmWorkflowStatus)
 	SetProfileAccessProfileLifecycleActionType(value *ProfileAccessProfileLifecycleActionType)
+	SetTrigger(value *ProfileAccessProfileLifecycleTrigger)
 }

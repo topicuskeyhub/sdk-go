@@ -13,6 +13,8 @@ type MiscAttributeCustomization struct {
 	attributeDefinition IdentityAccountAttributeDefinitionable
 	// The name property
 	name *string
+	// The omit property
+	omit *bool
 	// The script property
 	script *string
 }
@@ -63,6 +65,16 @@ func (m *MiscAttributeCustomization) GetFieldDeserializers() map[string]func(i87
 		}
 		return nil
 	}
+	res["omit"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetOmit(val)
+		}
+		return nil
+	}
 	res["script"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -80,6 +92,12 @@ func (m *MiscAttributeCustomization) GetFieldDeserializers() map[string]func(i87
 // returns a *string when successful
 func (m *MiscAttributeCustomization) GetName() *string {
 	return m.name
+}
+
+// GetOmit gets the omit property value. The omit property
+// returns a *bool when successful
+func (m *MiscAttributeCustomization) GetOmit() *bool {
+	return m.omit
 }
 
 // GetScript gets the script property value. The script property
@@ -107,6 +125,12 @@ func (m *MiscAttributeCustomization) Serialize(writer i878a80d2330e89d26896388a3
 		}
 	}
 	{
+		err = writer.WriteBoolValue("omit", m.GetOmit())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err = writer.WriteStringValue("script", m.GetScript())
 		if err != nil {
 			return err
@@ -125,6 +149,11 @@ func (m *MiscAttributeCustomization) SetName(value *string) {
 	m.name = value
 }
 
+// SetOmit sets the omit property value. The omit property
+func (m *MiscAttributeCustomization) SetOmit(value *bool) {
+	m.omit = value
+}
+
 // SetScript sets the script property value. The script property
 func (m *MiscAttributeCustomization) SetScript(value *string) {
 	m.script = value
@@ -135,8 +164,10 @@ type MiscAttributeCustomizationable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetAttributeDefinition() IdentityAccountAttributeDefinitionable
 	GetName() *string
+	GetOmit() *bool
 	GetScript() *string
 	SetAttributeDefinition(value IdentityAccountAttributeDefinitionable)
 	SetName(value *string)
+	SetOmit(value *bool)
 	SetScript(value *string)
 }

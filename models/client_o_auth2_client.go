@@ -27,6 +27,8 @@ type ClientOAuth2Client struct {
 	initiateLoginURI *string
 	// The profile property
 	profile *ClientOAuth2ClientProfile
+	// The requestURIs property
+	requestURIs *string
 	// The resourceURIs property
 	resourceURIs *string
 	// The sharedSecret property
@@ -191,6 +193,16 @@ func (m *ClientOAuth2Client) GetFieldDeserializers() map[string]func(i878a80d233
 		}
 		return nil
 	}
+	res["requestURIs"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetStringValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetRequestURIs(val)
+		}
+		return nil
+	}
 	res["resourceURIs"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetStringValue()
 		if err != nil {
@@ -266,6 +278,12 @@ func (m *ClientOAuth2Client) GetInitiateLoginURI() *string {
 // returns a *ClientOAuth2ClientProfile when successful
 func (m *ClientOAuth2Client) GetProfile() *ClientOAuth2ClientProfile {
 	return m.profile
+}
+
+// GetRequestURIs gets the requestURIs property value. The requestURIs property
+// returns a *string when successful
+func (m *ClientOAuth2Client) GetRequestURIs() *string {
+	return m.requestURIs
 }
 
 // GetResourceURIs gets the resourceURIs property value. The resourceURIs property
@@ -354,6 +372,12 @@ func (m *ClientOAuth2Client) Serialize(writer i878a80d2330e89d26896388a3f487eef2
 		}
 	}
 	{
+		err = writer.WriteStringValue("requestURIs", m.GetRequestURIs())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err = writer.WriteStringValue("resourceURIs", m.GetResourceURIs())
 		if err != nil {
 			return err
@@ -425,6 +449,11 @@ func (m *ClientOAuth2Client) SetProfile(value *ClientOAuth2ClientProfile) {
 	m.profile = value
 }
 
+// SetRequestURIs sets the requestURIs property value. The requestURIs property
+func (m *ClientOAuth2Client) SetRequestURIs(value *string) {
+	m.requestURIs = value
+}
+
 // SetResourceURIs sets the resourceURIs property value. The resourceURIs property
 func (m *ClientOAuth2Client) SetResourceURIs(value *string) {
 	m.resourceURIs = value
@@ -462,6 +491,7 @@ type ClientOAuth2Clientable interface {
 	GetIdTokenClaims() *string
 	GetInitiateLoginURI() *string
 	GetProfile() *ClientOAuth2ClientProfile
+	GetRequestURIs() *string
 	GetResourceURIs() *string
 	GetSharedSecret() VaultVaultRecordPrimerable
 	GetShareSecretInVault() *bool
@@ -476,6 +506,7 @@ type ClientOAuth2Clientable interface {
 	SetIdTokenClaims(value *string)
 	SetInitiateLoginURI(value *string)
 	SetProfile(value *ClientOAuth2ClientProfile)
+	SetRequestURIs(value *string)
 	SetResourceURIs(value *string)
 	SetSharedSecret(value VaultVaultRecordPrimerable)
 	SetShareSecretInVault(value *bool)

@@ -8,19 +8,13 @@ import (
 )
 
 type ProfileAccessProfileMailLifecycleAction struct {
-	ProfileAccessProfileLifecycleAction
-	// The mailBodyTemplate property
-	mailBodyTemplate *string
-	// The mailSubjectTemplate property
-	mailSubjectTemplate *string
-	// The recipients property
-	recipients []MiscAttributeCustomizationable
+	ProfileAccessProfileMailingLifecycleAction
 }
 
 // NewProfileAccessProfileMailLifecycleAction instantiates a new ProfileAccessProfileMailLifecycleAction and sets the default values.
 func NewProfileAccessProfileMailLifecycleAction() *ProfileAccessProfileMailLifecycleAction {
 	m := &ProfileAccessProfileMailLifecycleAction{
-		ProfileAccessProfileLifecycleAction: *NewProfileAccessProfileLifecycleAction(),
+		ProfileAccessProfileMailingLifecycleAction: *NewProfileAccessProfileMailingLifecycleAction(),
 	}
 	typeEscapedValue := "profile.AccessProfileMailLifecycleAction"
 	m.SetTypeEscaped(&typeEscapedValue)
@@ -36,119 +30,20 @@ func CreateProfileAccessProfileMailLifecycleActionFromDiscriminatorValue(parseNo
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *ProfileAccessProfileMailLifecycleAction) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-	res := m.ProfileAccessProfileLifecycleAction.GetFieldDeserializers()
-	res["mailBodyTemplate"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetStringValue()
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetMailBodyTemplate(val)
-		}
-		return nil
-	}
-	res["mailSubjectTemplate"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetStringValue()
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			m.SetMailSubjectTemplate(val)
-		}
-		return nil
-	}
-	res["recipients"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-		val, err := n.GetCollectionOfObjectValues(CreateMiscAttributeCustomizationFromDiscriminatorValue)
-		if err != nil {
-			return err
-		}
-		if val != nil {
-			res := make([]MiscAttributeCustomizationable, len(val))
-			for i, v := range val {
-				if v != nil {
-					res[i] = v.(MiscAttributeCustomizationable)
-				}
-			}
-			m.SetRecipients(res)
-		}
-		return nil
-	}
+	res := m.ProfileAccessProfileMailingLifecycleAction.GetFieldDeserializers()
 	return res
-}
-
-// GetMailBodyTemplate gets the mailBodyTemplate property value. The mailBodyTemplate property
-// returns a *string when successful
-func (m *ProfileAccessProfileMailLifecycleAction) GetMailBodyTemplate() *string {
-	return m.mailBodyTemplate
-}
-
-// GetMailSubjectTemplate gets the mailSubjectTemplate property value. The mailSubjectTemplate property
-// returns a *string when successful
-func (m *ProfileAccessProfileMailLifecycleAction) GetMailSubjectTemplate() *string {
-	return m.mailSubjectTemplate
-}
-
-// GetRecipients gets the recipients property value. The recipients property
-// returns a []MiscAttributeCustomizationable when successful
-func (m *ProfileAccessProfileMailLifecycleAction) GetRecipients() []MiscAttributeCustomizationable {
-	return m.recipients
 }
 
 // Serialize serializes information the current object
 func (m *ProfileAccessProfileMailLifecycleAction) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter) error {
-	err := m.ProfileAccessProfileLifecycleAction.Serialize(writer)
+	err := m.ProfileAccessProfileMailingLifecycleAction.Serialize(writer)
 	if err != nil {
 		return err
-	}
-	{
-		err = writer.WriteStringValue("mailBodyTemplate", m.GetMailBodyTemplate())
-		if err != nil {
-			return err
-		}
-	}
-	{
-		err = writer.WriteStringValue("mailSubjectTemplate", m.GetMailSubjectTemplate())
-		if err != nil {
-			return err
-		}
-	}
-	if m.GetRecipients() != nil {
-		cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetRecipients()))
-		for i, v := range m.GetRecipients() {
-			if v != nil {
-				cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
-			}
-		}
-		err = writer.WriteCollectionOfObjectValues("recipients", cast)
-		if err != nil {
-			return err
-		}
 	}
 	return nil
 }
 
-// SetMailBodyTemplate sets the mailBodyTemplate property value. The mailBodyTemplate property
-func (m *ProfileAccessProfileMailLifecycleAction) SetMailBodyTemplate(value *string) {
-	m.mailBodyTemplate = value
-}
-
-// SetMailSubjectTemplate sets the mailSubjectTemplate property value. The mailSubjectTemplate property
-func (m *ProfileAccessProfileMailLifecycleAction) SetMailSubjectTemplate(value *string) {
-	m.mailSubjectTemplate = value
-}
-
-// SetRecipients sets the recipients property value. The recipients property
-func (m *ProfileAccessProfileMailLifecycleAction) SetRecipients(value []MiscAttributeCustomizationable) {
-	m.recipients = value
-}
-
 type ProfileAccessProfileMailLifecycleActionable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-	ProfileAccessProfileLifecycleActionable
-	GetMailBodyTemplate() *string
-	GetMailSubjectTemplate() *string
-	GetRecipients() []MiscAttributeCustomizationable
-	SetMailBodyTemplate(value *string)
-	SetMailSubjectTemplate(value *string)
-	SetRecipients(value []MiscAttributeCustomizationable)
+	ProfileAccessProfileMailingLifecycleActionable
 }

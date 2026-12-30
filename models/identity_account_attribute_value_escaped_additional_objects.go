@@ -14,6 +14,8 @@ type IdentityAccountAttributeValue_additionalObjects struct {
 	audit AuditInfoable
 	// The latest_selfservice property
 	latest_selfservice IdentityAccountAttributeValueable
+	// The managingprofiles property
+	managingprofiles IdentityAccountAttributeManagingProfilesable
 	// The previous property
 	previous IdentityAccountAttributeValueable
 	// The selection property
@@ -69,6 +71,16 @@ func (m *IdentityAccountAttributeValue_additionalObjects) GetFieldDeserializers(
 		}
 		return nil
 	}
+	res["managingprofiles"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetObjectValue(CreateIdentityAccountAttributeManagingProfilesFromDiscriminatorValue)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetManagingprofiles(val.(IdentityAccountAttributeManagingProfilesable))
+		}
+		return nil
+	}
 	res["previous"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 		val, err := n.GetObjectValue(CreateIdentityAccountAttributeValueFromDiscriminatorValue)
 		if err != nil {
@@ -98,6 +110,12 @@ func (m *IdentityAccountAttributeValue_additionalObjects) GetLatestSelfservice()
 	return m.latest_selfservice
 }
 
+// GetManagingprofiles gets the managingprofiles property value. The managingprofiles property
+// returns a IdentityAccountAttributeManagingProfilesable when successful
+func (m *IdentityAccountAttributeValue_additionalObjects) GetManagingprofiles() IdentityAccountAttributeManagingProfilesable {
+	return m.managingprofiles
+}
+
 // GetPrevious gets the previous property value. The previous property
 // returns a IdentityAccountAttributeValueable when successful
 func (m *IdentityAccountAttributeValue_additionalObjects) GetPrevious() IdentityAccountAttributeValueable {
@@ -120,6 +138,12 @@ func (m *IdentityAccountAttributeValue_additionalObjects) Serialize(writer i878a
 	}
 	{
 		err := writer.WriteObjectValue("latest_selfservice", m.GetLatestSelfservice())
+		if err != nil {
+			return err
+		}
+	}
+	{
+		err := writer.WriteObjectValue("managingprofiles", m.GetManagingprofiles())
 		if err != nil {
 			return err
 		}
@@ -160,6 +184,11 @@ func (m *IdentityAccountAttributeValue_additionalObjects) SetLatestSelfservice(v
 	m.latest_selfservice = value
 }
 
+// SetManagingprofiles sets the managingprofiles property value. The managingprofiles property
+func (m *IdentityAccountAttributeValue_additionalObjects) SetManagingprofiles(value IdentityAccountAttributeManagingProfilesable) {
+	m.managingprofiles = value
+}
+
 // SetPrevious sets the previous property value. The previous property
 func (m *IdentityAccountAttributeValue_additionalObjects) SetPrevious(value IdentityAccountAttributeValueable) {
 	m.previous = value
@@ -175,10 +204,12 @@ type IdentityAccountAttributeValue_additionalObjectsable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetAudit() AuditInfoable
 	GetLatestSelfservice() IdentityAccountAttributeValueable
+	GetManagingprofiles() IdentityAccountAttributeManagingProfilesable
 	GetPrevious() IdentityAccountAttributeValueable
 	GetSelection() IdentityAccountAttributeValueSelectionable
 	SetAudit(value AuditInfoable)
 	SetLatestSelfservice(value IdentityAccountAttributeValueable)
+	SetManagingprofiles(value IdentityAccountAttributeManagingProfilesable)
 	SetPrevious(value IdentityAccountAttributeValueable)
 	SetSelection(value IdentityAccountAttributeValueSelectionable)
 }

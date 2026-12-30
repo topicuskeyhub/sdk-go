@@ -7,10 +7,11 @@ type PutAdditionalQueryParameterType int
 
 const (
 	AUDIT_PUTADDITIONALQUERYPARAMETERTYPE PutAdditionalQueryParameterType = iota
+	MISSINGACCOUNTCOUNT_PUTADDITIONALQUERYPARAMETERTYPE
 )
 
 func (i PutAdditionalQueryParameterType) String() string {
-	return []string{"audit"}[i]
+	return []string{"audit", "missingAccountCount"}[i]
 }
 
 func ParsePutAdditionalQueryParameterType(v string) (any, error) {
@@ -18,6 +19,8 @@ func ParsePutAdditionalQueryParameterType(v string) (any, error) {
 	switch v {
 	case "audit":
 		result = AUDIT_PUTADDITIONALQUERYPARAMETERTYPE
+	case "missingAccountCount":
+		result = MISSINGACCOUNTCOUNT_PUTADDITIONALQUERYPARAMETERTYPE
 	default:
 		return nil, nil
 	}

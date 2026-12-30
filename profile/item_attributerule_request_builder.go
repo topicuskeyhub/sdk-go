@@ -40,6 +40,8 @@ type ItemAttributeruleRequestBuilderGetQueryParameters struct {
 	CreatedAfter []i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time "uriparametername:\"createdAfter\""
 	// Only return records that have been created before the given instant.
 	CreatedBefore []i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time "uriparametername:\"createdBefore\""
+	// Filter the attribute rules by the employment attribute definition that fills their attribute, specified by id. This parameter supports composition with all parameters from the employment attribute definition resource.
+	EmploymentAttribute []int64 "uriparametername:\"employmentAttribute\""
 	// Filter the results to exclude the given ids.
 	Exclude []int64 "uriparametername:\"exclude\""
 	// Only return account attribute rules that are or are not exclusive.
@@ -113,7 +115,7 @@ func (m *ItemAttributeruleRequestBuilder) ByAttributeruleidInt64(attributeruleid
 // NewItemAttributeruleRequestBuilderInternal instantiates a new ItemAttributeruleRequestBuilder and sets the default values.
 func NewItemAttributeruleRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *ItemAttributeruleRequestBuilder {
 	m := &ItemAttributeruleRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/profile/{accessprofile%2Did}/attributerule{?accessProfile*,accessProfileOwningGroup*,additional*,allowOverride*,allowSelfService*,any*,attribute*,createdAfter*,createdBefore*,exclude*,exclusive*,id*,modifiedSince*,organizationalUnit*,q*,sort*}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/profile/{accessprofile%2Did}/attributerule{?accessProfile*,accessProfileOwningGroup*,additional*,allowOverride*,allowSelfService*,any*,attribute*,createdAfter*,createdBefore*,employmentAttribute*,exclude*,exclusive*,id*,modifiedSince*,organizationalUnit*,q*,sort*}", pathParameters),
 	}
 	return m
 }
@@ -178,7 +180,7 @@ func (m *ItemAttributeruleRequestBuilder) ToGetRequestInformation(ctx context.Co
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
 	return requestInfo, nil
 }
 
@@ -193,8 +195,8 @@ func (m *ItemAttributeruleRequestBuilder) ToPostRequestInformation(ctx context.C
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
-	err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/vnd.topicus.keyhub+json;version=89", body)
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
+	err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/vnd.topicus.keyhub+json;version=90", body)
 	if err != nil {
 		return nil, err
 	}

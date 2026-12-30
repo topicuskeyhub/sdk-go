@@ -34,7 +34,7 @@ type WithRequestItemRequestBuilderGetRequestConfiguration struct {
 	QueryParameters *WithRequestItemRequestBuilderGetQueryParameters
 }
 
-// WithRequestItemRequestBuilderPutQueryParameters updates the modification request identified by the id. Only the status and feedback can be updated and only when the request currently has status 'REQUESTED'.
+// WithRequestItemRequestBuilderPutQueryParameters updates the modification request identified by the id. Only the status and feedback can be updated and only when the request currently has status 'REQUESTED'. The status can only be set to 'ALLOWED' or 'DISALLOWED'; a request is withdrawn through its cancel operation.
 type WithRequestItemRequestBuilderPutQueryParameters struct {
 	// Request additional information to be returned for every record.
 	// Deprecated: This property is deprecated, use AdditionalAsPutAdditionalQueryParameterType instead
@@ -95,7 +95,7 @@ func (m *WithRequestItemRequestBuilder) Get(ctx context.Context, requestConfigur
 	return res.(ie2969523f41a2fae7d38164656da4464a9222947e5ea7fbe5cbfbbf94304e5c1.RequestModificationRequestable), nil
 }
 
-// Put updates the modification request identified by the id. Only the status and feedback can be updated and only when the request currently has status 'REQUESTED'.
+// Put updates the modification request identified by the id. Only the status and feedback can be updated and only when the request currently has status 'REQUESTED'. The status can only be set to 'ALLOWED' or 'DISALLOWED'; a request is withdrawn through its cancel operation.
 // returns a RequestModificationRequestable when successful
 // returns a ErrorReport error when the service returns a 4XX or 5XX status code
 func (m *WithRequestItemRequestBuilder) Put(ctx context.Context, body ie2969523f41a2fae7d38164656da4464a9222947e5ea7fbe5cbfbbf94304e5c1.RequestModificationRequestable, requestConfiguration *WithRequestItemRequestBuilderPutRequestConfiguration) (ie2969523f41a2fae7d38164656da4464a9222947e5ea7fbe5cbfbbf94304e5c1.RequestModificationRequestable, error) {
@@ -127,11 +127,11 @@ func (m *WithRequestItemRequestBuilder) ToGetRequestInformation(ctx context.Cont
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
 	return requestInfo, nil
 }
 
-// ToPutRequestInformation updates the modification request identified by the id. Only the status and feedback can be updated and only when the request currently has status 'REQUESTED'.
+// ToPutRequestInformation updates the modification request identified by the id. Only the status and feedback can be updated and only when the request currently has status 'REQUESTED'. The status can only be set to 'ALLOWED' or 'DISALLOWED'; a request is withdrawn through its cancel operation.
 // returns a *RequestInformation when successful
 func (m *WithRequestItemRequestBuilder) ToPutRequestInformation(ctx context.Context, body ie2969523f41a2fae7d38164656da4464a9222947e5ea7fbe5cbfbbf94304e5c1.RequestModificationRequestable, requestConfiguration *WithRequestItemRequestBuilderPutRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.PUT, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
@@ -142,8 +142,8 @@ func (m *WithRequestItemRequestBuilder) ToPutRequestInformation(ctx context.Cont
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
-	err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/vnd.topicus.keyhub+json;version=89", body)
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
+	err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/vnd.topicus.keyhub+json;version=90", body)
 	if err != nil {
 		return nil, err
 	}

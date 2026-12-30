@@ -71,6 +71,12 @@ func (m *WithGroupItemRequestBuilder) Classification() *ItemClassificationReques
 	return NewItemClassificationRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
 
+// Cleanupgroupsonsystem the cleanupgroupsonsystem property
+// returns a *ItemCleanupgroupsonsystemRequestBuilder when successful
+func (m *WithGroupItemRequestBuilder) Cleanupgroupsonsystem() *ItemCleanupgroupsonsystemRequestBuilder {
+	return NewItemCleanupgroupsonsystemRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // NewWithGroupItemRequestBuilderInternal instantiates a new WithGroupItemRequestBuilder and sets the default values.
 func NewWithGroupItemRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *WithGroupItemRequestBuilder {
 	m := &WithGroupItemRequestBuilder{
@@ -151,7 +157,7 @@ func (m *WithGroupItemRequestBuilder) ToGetRequestInformation(ctx context.Contex
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
 	return requestInfo, nil
 }
 
@@ -166,8 +172,8 @@ func (m *WithGroupItemRequestBuilder) ToPutRequestInformation(ctx context.Contex
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
-	err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/vnd.topicus.keyhub+json;version=89", body)
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
+	err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/vnd.topicus.keyhub+json;version=90", body)
 	if err != nil {
 		return nil, err
 	}

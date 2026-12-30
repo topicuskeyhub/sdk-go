@@ -25,6 +25,8 @@ type ProvisioningProvisionedSCIM struct {
 	connectorConfiguration *string
 	// The connectorTargetUrl property
 	connectorTargetUrl *string
+	// The createInactiveUsersSupported property
+	createInactiveUsersSupported *bool
 	// The cursorBasedPagination property
 	cursorBasedPagination *bool
 	// The customHeaderName property
@@ -123,6 +125,12 @@ func (m *ProvisioningProvisionedSCIM) GetConnectorConfiguration() *string {
 // returns a *string when successful
 func (m *ProvisioningProvisionedSCIM) GetConnectorTargetUrl() *string {
 	return m.connectorTargetUrl
+}
+
+// GetCreateInactiveUsersSupported gets the createInactiveUsersSupported property value. The createInactiveUsersSupported property
+// returns a *bool when successful
+func (m *ProvisioningProvisionedSCIM) GetCreateInactiveUsersSupported() *bool {
+	return m.createInactiveUsersSupported
 }
 
 // GetCursorBasedPagination gets the cursorBasedPagination property value. The cursorBasedPagination property
@@ -236,6 +244,16 @@ func (m *ProvisioningProvisionedSCIM) GetFieldDeserializers() map[string]func(i8
 		}
 		if val != nil {
 			m.SetConnectorTargetUrl(val)
+		}
+		return nil
+	}
+	res["createInactiveUsersSupported"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetCreateInactiveUsersSupported(val)
 		}
 		return nil
 	}
@@ -552,6 +570,12 @@ func (m *ProvisioningProvisionedSCIM) Serialize(writer i878a80d2330e89d26896388a
 		}
 	}
 	{
+		err = writer.WriteBoolValue("createInactiveUsersSupported", m.GetCreateInactiveUsersSupported())
+		if err != nil {
+			return err
+		}
+	}
+	{
 		err = writer.WriteBoolValue("cursorBasedPagination", m.GetCursorBasedPagination())
 		if err != nil {
 			return err
@@ -699,6 +723,11 @@ func (m *ProvisioningProvisionedSCIM) SetConnectorTargetUrl(value *string) {
 	m.connectorTargetUrl = value
 }
 
+// SetCreateInactiveUsersSupported sets the createInactiveUsersSupported property value. The createInactiveUsersSupported property
+func (m *ProvisioningProvisionedSCIM) SetCreateInactiveUsersSupported(value *bool) {
+	m.createInactiveUsersSupported = value
+}
+
 // SetCursorBasedPagination sets the cursorBasedPagination property value. The cursorBasedPagination property
 func (m *ProvisioningProvisionedSCIM) SetCursorBasedPagination(value *bool) {
 	m.cursorBasedPagination = value
@@ -795,6 +824,7 @@ type ProvisioningProvisionedSCIMable interface {
 	GetConnectorAuthentication() *string
 	GetConnectorConfiguration() *string
 	GetConnectorTargetUrl() *string
+	GetCreateInactiveUsersSupported() *bool
 	GetCursorBasedPagination() *bool
 	GetCustomHeaderName() *string
 	GetCustomHeaderValue() *string
@@ -820,6 +850,7 @@ type ProvisioningProvisionedSCIMable interface {
 	SetConnectorAuthentication(value *string)
 	SetConnectorConfiguration(value *string)
 	SetConnectorTargetUrl(value *string)
+	SetCreateInactiveUsersSupported(value *bool)
 	SetCursorBasedPagination(value *bool)
 	SetCustomHeaderName(value *string)
 	SetCustomHeaderValue(value *string)

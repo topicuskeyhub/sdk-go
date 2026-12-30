@@ -15,6 +15,8 @@ type ProfileAccessProfileGroup struct {
 	additionalObjects ProfileAccessProfileGroup_additionalObjectsable
 	// The group property
 	group GroupGroupPrimerable
+	// The revocation property
+	revocation *ProfileAccessProfileGroupRevocation
 }
 
 // NewProfileAccessProfileGroup instantiates a new ProfileAccessProfileGroup and sets the default values.
@@ -79,6 +81,16 @@ func (m *ProfileAccessProfileGroup) GetFieldDeserializers() map[string]func(i878
 		}
 		return nil
 	}
+	res["revocation"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseProfileAccessProfileGroupRevocation)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetRevocation(val.(*ProfileAccessProfileGroupRevocation))
+		}
+		return nil
+	}
 	return res
 }
 
@@ -86,6 +98,12 @@ func (m *ProfileAccessProfileGroup) GetFieldDeserializers() map[string]func(i878
 // returns a GroupGroupPrimerable when successful
 func (m *ProfileAccessProfileGroup) GetGroup() GroupGroupPrimerable {
 	return m.group
+}
+
+// GetRevocation gets the revocation property value. The revocation property
+// returns a *ProfileAccessProfileGroupRevocation when successful
+func (m *ProfileAccessProfileGroup) GetRevocation() *ProfileAccessProfileGroupRevocation {
+	return m.revocation
 }
 
 // Serialize serializes information the current object
@@ -112,6 +130,13 @@ func (m *ProfileAccessProfileGroup) Serialize(writer i878a80d2330e89d26896388a3f
 			return err
 		}
 	}
+	if m.GetRevocation() != nil {
+		cast := (*m.GetRevocation()).String()
+		err = writer.WriteStringValue("revocation", &cast)
+		if err != nil {
+			return err
+		}
+	}
 	return nil
 }
 
@@ -130,13 +155,20 @@ func (m *ProfileAccessProfileGroup) SetGroup(value GroupGroupPrimerable) {
 	m.group = value
 }
 
+// SetRevocation sets the revocation property value. The revocation property
+func (m *ProfileAccessProfileGroup) SetRevocation(value *ProfileAccessProfileGroupRevocation) {
+	m.revocation = value
+}
+
 type ProfileAccessProfileGroupable interface {
 	Linkableable
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	GetAccessProfile() ProfileAccessProfilePrimerable
 	GetAdditionalObjects() ProfileAccessProfileGroup_additionalObjectsable
 	GetGroup() GroupGroupPrimerable
+	GetRevocation() *ProfileAccessProfileGroupRevocation
 	SetAccessProfile(value ProfileAccessProfilePrimerable)
 	SetAdditionalObjects(value ProfileAccessProfileGroup_additionalObjectsable)
 	SetGroup(value GroupGroupPrimerable)
+	SetRevocation(value *ProfileAccessProfileGroupRevocation)
 }

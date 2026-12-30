@@ -9,6 +9,8 @@ import (
 
 type RequestAddGroupToAccessProfileRequest struct {
 	RequestAbstractAccessProfileModificationRequest
+	// The revocation property
+	revocation *ProfileAccessProfileGroupRevocation
 }
 
 // NewRequestAddGroupToAccessProfileRequest instantiates a new RequestAddGroupToAccessProfileRequest and sets the default values.
@@ -31,7 +33,23 @@ func CreateRequestAddGroupToAccessProfileRequestFromDiscriminatorValue(parseNode
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error when successful
 func (m *RequestAddGroupToAccessProfileRequest) GetFieldDeserializers() map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
 	res := m.RequestAbstractAccessProfileModificationRequest.GetFieldDeserializers()
+	res["revocation"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetEnumValue(ParseProfileAccessProfileGroupRevocation)
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetRevocation(val.(*ProfileAccessProfileGroupRevocation))
+		}
+		return nil
+	}
 	return res
+}
+
+// GetRevocation gets the revocation property value. The revocation property
+// returns a *ProfileAccessProfileGroupRevocation when successful
+func (m *RequestAddGroupToAccessProfileRequest) GetRevocation() *ProfileAccessProfileGroupRevocation {
+	return m.revocation
 }
 
 // Serialize serializes information the current object
@@ -40,10 +58,24 @@ func (m *RequestAddGroupToAccessProfileRequest) Serialize(writer i878a80d2330e89
 	if err != nil {
 		return err
 	}
+	if m.GetRevocation() != nil {
+		cast := (*m.GetRevocation()).String()
+		err = writer.WriteStringValue("revocation", &cast)
+		if err != nil {
+			return err
+		}
+	}
 	return nil
+}
+
+// SetRevocation sets the revocation property value. The revocation property
+func (m *RequestAddGroupToAccessProfileRequest) SetRevocation(value *ProfileAccessProfileGroupRevocation) {
+	m.revocation = value
 }
 
 type RequestAddGroupToAccessProfileRequestable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	RequestAbstractAccessProfileModificationRequestable
+	GetRevocation() *ProfileAccessProfileGroupRevocation
+	SetRevocation(value *ProfileAccessProfileGroupRevocation)
 }

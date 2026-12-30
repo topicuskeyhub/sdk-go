@@ -50,6 +50,8 @@ type ItemPredictionRequestBuilderGetQueryParameters struct {
 	Id []int64 "uriparametername:\"id\""
 	// Only return records that have been modified since the given instant.
 	ModifiedSince []i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time "uriparametername:\"modifiedSince\""
+	// Filter transition predictions on the organizational unit of the group that owns their access profile, specified by id. This parameter supports composition with all parameters from the organizational unit resource.
+	OrganizationalUnit []int64 "uriparametername:\"organizationalUnit\""
 	// Filter records on a complex CQL query.
 	Q []string "uriparametername:\"q\""
 	// Sort the items. Use 'asc-<name>' for ascending and 'desc-<name>' for descending order.
@@ -96,7 +98,7 @@ func (m *ItemPredictionRequestBuilder) ByPredictionidInt64(predictionid int64) *
 // NewItemPredictionRequestBuilderInternal instantiates a new ItemPredictionRequestBuilder and sets the default values.
 func NewItemPredictionRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *ItemPredictionRequestBuilder {
 	m := &ItemPredictionRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/profile/{accessprofile%2Did}/prediction{?accessProfile*,accessProfileOwnedBy*,account*,additional*,anchor*,any*,createdAfter*,createdBefore*,exclude*,hasPendingEvents*,id*,modifiedSince*,q*,sort*,transitionDateOnOrBefore*}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/profile/{accessprofile%2Did}/prediction{?accessProfile*,accessProfileOwnedBy*,account*,additional*,anchor*,any*,createdAfter*,createdBefore*,exclude*,hasPendingEvents*,id*,modifiedSince*,organizationalUnit*,q*,sort*,transitionDateOnOrBefore*}", pathParameters),
 	}
 	return m
 }
@@ -140,7 +142,7 @@ func (m *ItemPredictionRequestBuilder) ToGetRequestInformation(ctx context.Conte
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
 	return requestInfo, nil
 }
 

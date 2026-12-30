@@ -19,6 +19,8 @@ type ProvisioningProvisionedAzureTenant struct {
 	idpDomain *string
 	// The tenant property
 	tenant *string
+	// The uploadTeamsDirectRoutingNumbers property
+	uploadTeamsDirectRoutingNumbers *bool
 }
 
 // NewProvisioningProvisionedAzureTenant instantiates a new ProvisioningProvisionedAzureTenant and sets the default values.
@@ -115,6 +117,16 @@ func (m *ProvisioningProvisionedAzureTenant) GetFieldDeserializers() map[string]
 		}
 		return nil
 	}
+	res["uploadTeamsDirectRoutingNumbers"] = func(n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+		val, err := n.GetBoolValue()
+		if err != nil {
+			return err
+		}
+		if val != nil {
+			m.SetUploadTeamsDirectRoutingNumbers(val)
+		}
+		return nil
+	}
 	return res
 }
 
@@ -128,6 +140,12 @@ func (m *ProvisioningProvisionedAzureTenant) GetIdpDomain() *string {
 // returns a *string when successful
 func (m *ProvisioningProvisionedAzureTenant) GetTenant() *string {
 	return m.tenant
+}
+
+// GetUploadTeamsDirectRoutingNumbers gets the uploadTeamsDirectRoutingNumbers property value. The uploadTeamsDirectRoutingNumbers property
+// returns a *bool when successful
+func (m *ProvisioningProvisionedAzureTenant) GetUploadTeamsDirectRoutingNumbers() *bool {
+	return m.uploadTeamsDirectRoutingNumbers
 }
 
 // Serialize serializes information the current object
@@ -172,6 +190,12 @@ func (m *ProvisioningProvisionedAzureTenant) Serialize(writer i878a80d2330e89d26
 			return err
 		}
 	}
+	{
+		err = writer.WriteBoolValue("uploadTeamsDirectRoutingNumbers", m.GetUploadTeamsDirectRoutingNumbers())
+		if err != nil {
+			return err
+		}
+	}
 	return nil
 }
 
@@ -200,6 +224,11 @@ func (m *ProvisioningProvisionedAzureTenant) SetTenant(value *string) {
 	m.tenant = value
 }
 
+// SetUploadTeamsDirectRoutingNumbers sets the uploadTeamsDirectRoutingNumbers property value. The uploadTeamsDirectRoutingNumbers property
+func (m *ProvisioningProvisionedAzureTenant) SetUploadTeamsDirectRoutingNumbers(value *bool) {
+	m.uploadTeamsDirectRoutingNumbers = value
+}
+
 type ProvisioningProvisionedAzureTenantable interface {
 	i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
 	ProvisioningProvisionedSystemable
@@ -208,9 +237,11 @@ type ProvisioningProvisionedAzureTenantable interface {
 	GetClientSecret() *string
 	GetIdpDomain() *string
 	GetTenant() *string
+	GetUploadTeamsDirectRoutingNumbers() *bool
 	SetAttributes(value []MiscAttributeCustomizationable)
 	SetClientId(value *string)
 	SetClientSecret(value *string)
 	SetIdpDomain(value *string)
 	SetTenant(value *string)
+	SetUploadTeamsDirectRoutingNumbers(value *bool)
 }

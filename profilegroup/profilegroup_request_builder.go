@@ -39,6 +39,8 @@ type ProfilegroupRequestBuilderGetQueryParameters struct {
 	Id []int64 "uriparametername:\"id\""
 	// Only return records that have been modified since the given instant.
 	ModifiedSince []i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time "uriparametername:\"modifiedSince\""
+	// Filter group access profile links on the organizational unit of the group that owns their access profile, specified by id. This parameter supports composition with all parameters from the organizational unit resource.
+	OrganizationalUnit []int64 "uriparametername:\"organizationalUnit\""
 	// Filter access profile group links for which the given groups are owner, specified by id. This parameter supports composition with all parameters from the access profile resource.
 	OwnedBy []int64 "uriparametername:\"ownedBy\""
 	// Filter records on a complex CQL query.
@@ -85,7 +87,7 @@ func (m *ProfilegroupRequestBuilder) ByProfilegroupidInt64(profilegroupid int64)
 // NewProfilegroupRequestBuilderInternal instantiates a new ProfilegroupRequestBuilder and sets the default values.
 func NewProfilegroupRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *ProfilegroupRequestBuilder {
 	m := &ProfilegroupRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/profilegroup{?accessProfile*,additional*,any*,createdAfter*,createdBefore*,exclude*,group*,id*,modifiedSince*,ownedBy*,q*,sort*}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/profilegroup{?accessProfile*,additional*,any*,createdAfter*,createdBefore*,exclude*,group*,id*,modifiedSince*,organizationalUnit*,ownedBy*,q*,sort*}", pathParameters),
 	}
 	return m
 }
@@ -129,7 +131,7 @@ func (m *ProfilegroupRequestBuilder) ToGetRequestInformation(ctx context.Context
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
 	return requestInfo, nil
 }
 

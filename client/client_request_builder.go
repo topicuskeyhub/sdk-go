@@ -59,6 +59,8 @@ type ClientRequestBuilderGetQueryParameters struct {
 	NameDoesNotStartWith []string "uriparametername:\"nameDoesNotStartWith\""
 	// Only return clients for which the name starts with one of the given values.
 	NameStartsWith []string "uriparametername:\"nameStartsWith\""
+	// Only return clients that do not have one of the given client ids.
+	NotClientId []string "uriparametername:\"notClientId\""
 	// Filter the SSO applications not connected to access profiles, specified by id.
 	NotInAccessProfile []int64 "uriparametername:\"notInAccessProfile\""
 	// Filter the SSO applications not connected to groups, specified by id.
@@ -67,6 +69,8 @@ type ClientRequestBuilderGetQueryParameters struct {
 	OrganizationalUnitForEnforcement []int64 "uriparametername:\"organizationalUnitForEnforcement\""
 	// Filter the clients for which the given group is owner, specified by id. This parameter supports composition with all parameters from the group resource.
 	OwnedBy []int64 "uriparametername:\"ownedBy\""
+	// Filter the LDAP clients that are used as provisioned internal LDAP on the technical administrator of that system, specified by id. This parameter supports composition with all parameters from the group resource.
+	ProvisionedInternalLDAPTechnicalAdministrator []int64 "uriparametername:\"provisionedInternalLDAPTechnicalAdministrator\""
 	// Filter records on a complex CQL query.
 	Q []string "uriparametername:\"q\""
 	// Filter the clients by the secret shared in a vault, specified by id. This parameter supports composition with all parameters from the vault resource.
@@ -150,7 +154,7 @@ func (m *ClientRequestBuilder) ByClientidInt64(clientid int64) *WithClientItemRe
 // NewClientRequestBuilderInternal instantiates a new ClientRequestBuilder and sets the default values.
 func NewClientRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *ClientRequestBuilder {
 	m := &ClientRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/client{?accessProfile*,additional*,any*,baseOrganizationalUnitAncestorOf*,clientId*,createdAfter*,createdBefore*,exclude*,expiredCertificate*,group*,id*,isProvisionedInternalLDAP*,memberOfOrganizationalUnit*,memberOfOrganizationalUnitOwnedBy*,modifiedSince*,name*,nameContains*,nameDoesNotStartWith*,nameStartsWith*,notInAccessProfile*,notInGroup*,organizationalUnitForEnforcement*,ownedBy*,q*,sharedSecret*,signingKey*,sort*,technicalAdministrator*,type*,useClientCredentials*,uuid*,vault*,withPermission*,withPermissionForOwningGroup*,withRequestedPermissionForOwningGroup*}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/client{?accessProfile*,additional*,any*,baseOrganizationalUnitAncestorOf*,clientId*,createdAfter*,createdBefore*,exclude*,expiredCertificate*,group*,id*,isProvisionedInternalLDAP*,memberOfOrganizationalUnit*,memberOfOrganizationalUnitOwnedBy*,modifiedSince*,name*,nameContains*,nameDoesNotStartWith*,nameStartsWith*,notClientId*,notInAccessProfile*,notInGroup*,organizationalUnitForEnforcement*,ownedBy*,provisionedInternalLDAPTechnicalAdministrator*,q*,sharedSecret*,signingKey*,sort*,technicalAdministrator*,type*,useClientCredentials*,uuid*,vault*,withPermission*,withPermissionForOwningGroup*,withRequestedPermissionForOwningGroup*}", pathParameters),
 	}
 	return m
 }
@@ -221,7 +225,7 @@ func (m *ClientRequestBuilder) ToGetRequestInformation(ctx context.Context, requ
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
 	return requestInfo, nil
 }
 
@@ -236,8 +240,8 @@ func (m *ClientRequestBuilder) ToPostRequestInformation(ctx context.Context, bod
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
-	err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/vnd.topicus.keyhub+json;version=89", body)
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
+	err := requestInfo.SetContentFromParsable(ctx, m.BaseRequestBuilder.RequestAdapter, "application/vnd.topicus.keyhub+json;version=90", body)
 	if err != nil {
 		return nil, err
 	}

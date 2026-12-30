@@ -15,10 +15,15 @@ type ExportRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// ExportRequestBuilderPostQueryParameters prepares an export of groups on systems using the filtering specified in the query parameters. The URI of the export can be found in the returned Location header. This URI is valid for 2 minutes after being generated.
+// ExportRequestBuilderPostQueryParameters prepares an export of groups on systems using the filtering specified in the query parameters. The URI of the export can be found in the returned Location header. This URI is valid for 2 minutes after being generated and can be used for a single download.
 type ExportRequestBuilderPostQueryParameters struct {
 	// Only return groups on system that have an access profile provisioning link with one of the given access profiles, specified by id. This parameter supports composition with all parameters from the access profile resource.
 	AccessProfile []int64 "uriparametername:\"accessProfile\""
+	// Filter groups on system on the account provisioning status.
+	// Deprecated: This property is deprecated, use AccountProvisioningAsProvisioningGroupOnSystemProvisioningStatus instead
+	AccountProvisioning []string "uriparametername:\"accountProvisioning\""
+	// Filter groups on system on the account provisioning status.
+	AccountProvisioningAsProvisioningGroupOnSystemProvisioningStatus []ie2969523f41a2fae7d38164656da4464a9222947e5ea7fbe5cbfbbf94304e5c1.ProvisioningGroupOnSystemProvisioningStatus "uriparametername:\"accountProvisioning\""
 	// Filter the groups on system on groups that perform technical administration for the systems they belong to, specified by id. This parameter supports composition with all parameters from the group resource.
 	AdminnedBy []int64 "uriparametername:\"adminnedBy\""
 	// Return all or no records. This can be useful when composing parameters.
@@ -57,6 +62,8 @@ type ExportRequestBuilderPostQueryParameters struct {
 	OwnedBy []int64 "uriparametername:\"ownedBy\""
 	// Filter records on a complex CQL query.
 	Q []string "uriparametername:\"q\""
+	// Only return groups on system that can be removed from their system (true): their type supports deprovisioning and their system is active. False returns the others.
+	Removable []bool "uriparametername:\"removable\""
 	// Sort the items. Use 'asc-<name>' for ascending and 'desc-<name>' for descending order.
 	Sort []string "uriparametername:\"sort\""
 	// Only return groups that are the on one of the given systems, specified by id. This parameter supports composition with all parameters from the systems resource.
@@ -72,6 +79,8 @@ type ExportRequestBuilderPostQueryParameters struct {
 	Type []string "uriparametername:\"type\""
 	// Filter groups on system on the type.
 	TypeAsProvisioningGroupOnSystemType []ie2969523f41a2fae7d38164656da4464a9222947e5ea7fbe5cbfbbf94304e5c1.ProvisioningGroupOnSystemType "uriparametername:\"type\""
+	// Only return groups on system that no group, access profile or service account has access to (true), or only those that one of them has (false). Access to the same group on another system with the same directory counts too.
+	Unused []bool "uriparametername:\"unused\""
 	// Filter results on one or more UUIDs.
 	Uuid []string "uriparametername:\"uuid\""
 }
@@ -89,7 +98,7 @@ type ExportRequestBuilderPostRequestConfiguration struct {
 // NewExportRequestBuilderInternal instantiates a new ExportRequestBuilder and sets the default values.
 func NewExportRequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter) *ExportRequestBuilder {
 	m := &ExportRequestBuilder{
-		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/auditorprovisioning/export{?accessProfile*,adminnedBy*,any*,contentAdminnedBy*,createdAfter*,createdBefore*,exclude*,group*,id*,modifiedSince*,nameContains*,nameDoesNotStartWith*,nameInSystem*,nameStartsWith*,notLinkedToGroup*,notLinkedToServiceAccount*,organizationalUnit*,organizationalUnitForEnforcement*,ownedBy*,q*,sort*,system*,systemForEnforcement*,systemOwnedBy*,tier2OwnedBy*,type*,uuid*}", pathParameters),
+		BaseRequestBuilder: *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewBaseRequestBuilder(requestAdapter, "{+baseurl}/auditorprovisioning/export{?accessProfile*,accountProvisioning*,adminnedBy*,any*,contentAdminnedBy*,createdAfter*,createdBefore*,exclude*,group*,id*,modifiedSince*,nameContains*,nameDoesNotStartWith*,nameInSystem*,nameStartsWith*,notLinkedToGroup*,notLinkedToServiceAccount*,organizationalUnit*,organizationalUnitForEnforcement*,ownedBy*,q*,removable*,sort*,system*,systemForEnforcement*,systemOwnedBy*,tier2OwnedBy*,type*,unused*,uuid*}", pathParameters),
 	}
 	return m
 }
@@ -101,7 +110,7 @@ func NewExportRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371c
 	return NewExportRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Post prepares an export of groups on systems using the filtering specified in the query parameters. The URI of the export can be found in the returned Location header. This URI is valid for 2 minutes after being generated.
+// Post prepares an export of groups on systems using the filtering specified in the query parameters. The URI of the export can be found in the returned Location header. This URI is valid for 2 minutes after being generated and can be used for a single download.
 // returns a ErrorReport error when the service returns a 4XX or 5XX status code
 func (m *ExportRequestBuilder) Post(ctx context.Context, requestConfiguration *ExportRequestBuilderPostRequestConfiguration) error {
 	requestInfo, err := m.ToPostRequestInformation(ctx, requestConfiguration)
@@ -118,7 +127,7 @@ func (m *ExportRequestBuilder) Post(ctx context.Context, requestConfiguration *E
 	return nil
 }
 
-// ToPostRequestInformation prepares an export of groups on systems using the filtering specified in the query parameters. The URI of the export can be found in the returned Location header. This URI is valid for 2 minutes after being generated.
+// ToPostRequestInformation prepares an export of groups on systems using the filtering specified in the query parameters. The URI of the export can be found in the returned Location header. This URI is valid for 2 minutes after being generated and can be used for a single download.
 // returns a *RequestInformation when successful
 func (m *ExportRequestBuilder) ToPostRequestInformation(ctx context.Context, requestConfiguration *ExportRequestBuilderPostRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.POST, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
@@ -129,7 +138,7 @@ func (m *ExportRequestBuilder) ToPostRequestInformation(ctx context.Context, req
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
 	return requestInfo, nil
 }
 

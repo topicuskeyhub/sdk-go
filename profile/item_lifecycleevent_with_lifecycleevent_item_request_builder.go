@@ -76,6 +76,12 @@ func (m *ItemLifecycleeventWithLifecycleeventItemRequestBuilder) Get(ctx context
 	return res.(ie2969523f41a2fae7d38164656da4464a9222947e5ea7fbe5cbfbbf94304e5c1.ProfileAccessProfileLifecycleEventable), nil
 }
 
+// Restart the restart property
+// returns a *ItemLifecycleeventItemRestartRequestBuilder when successful
+func (m *ItemLifecycleeventWithLifecycleeventItemRequestBuilder) Restart() *ItemLifecycleeventItemRestartRequestBuilder {
+	return NewItemLifecycleeventItemRestartRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+
 // ToGetRequestInformation returns the lifecycle event identified by the id.
 // returns a *RequestInformation when successful
 func (m *ItemLifecycleeventWithLifecycleeventItemRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *ItemLifecycleeventWithLifecycleeventItemRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
@@ -87,7 +93,7 @@ func (m *ItemLifecycleeventWithLifecycleeventItemRequestBuilder) ToGetRequestInf
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
 	return requestInfo, nil
 }
 

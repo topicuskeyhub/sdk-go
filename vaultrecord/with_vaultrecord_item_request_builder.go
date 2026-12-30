@@ -15,7 +15,7 @@ type WithVaultrecordItemRequestBuilder struct {
 	i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.BaseRequestBuilder
 }
 
-// WithVaultrecordItemRequestBuilderGetQueryParameters returns the vault record identified by the id. To access the secrets, use the full uri of the record. This endpoint does not support reading secrets.
+// WithVaultrecordItemRequestBuilderGetQueryParameters returns the vault record identified by the id. When the 'secret' or 'passwordMetadata' additional object is requested, the 'topicus-Vault-session' header must be specified and the session must have the HIGH security level.
 type WithVaultrecordItemRequestBuilderGetQueryParameters struct {
 	// Request additional information to be returned for every record.
 	// Deprecated: This property is deprecated, use AdditionalAsGetAdditionalQueryParameterType instead
@@ -49,7 +49,7 @@ func NewWithVaultrecordItemRequestBuilder(rawUrl string, requestAdapter i2ae4187
 	return NewWithVaultrecordItemRequestBuilderInternal(urlParams, requestAdapter)
 }
 
-// Get returns the vault record identified by the id. To access the secrets, use the full uri of the record. This endpoint does not support reading secrets.
+// Get returns the vault record identified by the id. When the 'secret' or 'passwordMetadata' additional object is requested, the 'topicus-Vault-session' header must be specified and the session must have the HIGH security level.
 // returns a VaultVaultRecordable when successful
 // returns a ErrorReport error when the service returns a 4XX or 5XX status code
 func (m *WithVaultrecordItemRequestBuilder) Get(ctx context.Context, requestConfiguration *WithVaultrecordItemRequestBuilderGetRequestConfiguration) (ie2969523f41a2fae7d38164656da4464a9222947e5ea7fbe5cbfbbf94304e5c1.VaultVaultRecordable, error) {
@@ -70,7 +70,7 @@ func (m *WithVaultrecordItemRequestBuilder) Get(ctx context.Context, requestConf
 	return res.(ie2969523f41a2fae7d38164656da4464a9222947e5ea7fbe5cbfbbf94304e5c1.VaultVaultRecordable), nil
 }
 
-// ToGetRequestInformation returns the vault record identified by the id. To access the secrets, use the full uri of the record. This endpoint does not support reading secrets.
+// ToGetRequestInformation returns the vault record identified by the id. When the 'secret' or 'passwordMetadata' additional object is requested, the 'topicus-Vault-session' header must be specified and the session must have the HIGH security level.
 // returns a *RequestInformation when successful
 func (m *WithVaultrecordItemRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *WithVaultrecordItemRequestBuilderGetRequestConfiguration) (*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
 	requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)
@@ -81,7 +81,7 @@ func (m *WithVaultrecordItemRequestBuilder) ToGetRequestInformation(ctx context.
 		requestInfo.Headers.AddAll(requestConfiguration.Headers)
 		requestInfo.AddRequestOptions(requestConfiguration.Options)
 	}
-	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=89")
+	requestInfo.Headers.TryAdd("Accept", "application/vnd.topicus.keyhub+json;version=90")
 	return requestInfo, nil
 }
 
